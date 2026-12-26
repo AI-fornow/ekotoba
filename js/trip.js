@@ -132,7 +132,7 @@
   function home() {
     const {parts,all,next,done}=route(), t=next||all[0], p=t?.station;
     const todo=tasks(), pool=reviewPool(), n=todo.filter(([,v,max])=>v>=max).length;
-    paint(profile()+`<div class="t-grid"><section class="t-scenery">${landscape()}
+    paint(A.Quest.banner()+profile()+`<div class="t-grid"><section class="t-scenery">${landscape()}
       <div class="t-copy"><div class="t-over">${I.spark} ${!next&&t?'全线通关':p?'第 '+fmt(p.num+1)+' 站　/　'+fmt(parts.length):'自由学习'}</div>
       <h1>${e(p?.title||'日语小旅行')}</h1>
       <p>${p?'第 '+(t.i+1)+' 关 · '+t.items.length+' 个单词 · 约 2 分钟':'添加带中文释义的词，开启旅程'}</p>
@@ -330,7 +330,7 @@
     const {progress,read,stats,trip:t}=obj;
     if(obj.format!=='ekotoba-trip-1'||!valid(progress,p=>map(p)&&['n','ok','bad','lvl','last','due'].every(k=>num(p[k]))&&p.lvl<=5)||
       !valid(read,num)||!map(stats)||!num(stats.total)||!num(stats.correct)||!valid(stats.days,(d,k)=>date(k)&&num(d.n)&&num(d.ok))||
-      !map(t)||!A.Town.valid(t.town)||!valid(t.memory,m=>date(m.day)&&bool(m.last)&&bool(m.checked)&&bool(m.kept))||!num(t.xp)||!num(t.base)||!valid(t.last,bool)||!valid(t.lines,bool)||!valid(t.fixes,date)||!valid(t.badges,date)||
+      !map(t)||!A.Quest.valid(t.quest)||!A.Town.valid(t.town)||!valid(t.memory,m=>date(m.day)&&bool(m.last)&&bool(m.checked)&&bool(m.kept))||!num(t.xp)||!num(t.base)||!valid(t.last,bool)||!valid(t.lines,bool)||!valid(t.fixes,date)||!valid(t.badges,date)||
       !valid(t.days,(d,k)=>date(k)&&strList(d.keys)&&num(d.rounds)&&num(d.stories)&&bool(d.active)&&num(d.xp)&&num(d.end))||
       !valid(t.best,b=>num(b.last)&&num(b.high)&&num(b.tries)&&bool(b.pass)&&strList(b.missed)&&date(b.date))) throw Error();
     if(!window.confirm('用备份中的 '+stats.total+' 次答题、'+t.xp+' XP 覆盖当前学习进度？词库和设置会保留。'))return;
@@ -391,7 +391,7 @@
     });
     window.addEventListener('pagehide',A.saveNow);
   }
-  A.Trip={home,growth,init,settle,remember,answer,read,mark,readCount,readButton,receipt,xp,backupPanel,stop(){run=null;}};
+  A.Trip={reward:earned,home,growth,init,settle,remember,answer,read,mark,readCount,readButton,receipt,xp,backupPanel,stop(){run=null;}};
 
   // 原创车窗风景，所有图形随离线版内联。
   function landscape(){

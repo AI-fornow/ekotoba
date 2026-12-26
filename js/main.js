@@ -233,7 +233,7 @@
 
   /* ---------- 路由 ---------- */
   A.go = function (r) {
-    if (r !== 'town' && r !== 'library' && r !== 'trip' && r !== 'growth' && r !== 'home' && r !== 'grammar' && r !== 'reading' && r !== 'scene' && r !== 'manage') r = 'home';
+    if (r !== 'quest' && r !== 'town' && r !== 'library' && r !== 'trip' && r !== 'growth' && r !== 'home' && r !== 'grammar' && r !== 'reading' && r !== 'scene' && r !== 'manage') r = 'home';
     A.Game.stop();
     A.Reading.stopPlay();
     A.Trip.stop();
@@ -242,6 +242,7 @@
     route = r;
     $$('#nav button').forEach((b) => b.classList.toggle('on', b.dataset.nav === r));
     if (r === 'home') renderHome();
+    else if (r === 'quest') A.Quest.show();
     else if (r === 'town') A.Town.show();
     else if (r === 'library') A.Library.show();
     else if (r === 'trip') A.Trip.home();

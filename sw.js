@@ -7,7 +7,7 @@
  *
  * 改了词库或样式后，把 VERSION 加一，手机上才会拿到新版本。
  * ============================================================ */
-const VERSION = 'v5-town';
+const VERSION = 'v6-quest';
 const CACHE = 'ekotoba-' + VERSION;
 
 /* 应用外壳：这些必须先缓存，不然离线连首页都打不开。
@@ -18,7 +18,7 @@ const SHELL = [
   'index.html',
   'manifest.webmanifest',
   'css/app.css',
-  'css/trip.css', 'css/library.css', 'css/town.css', 'js/town.js', 'data/library.js', 'js/library.js',
+  'css/trip.css', 'css/library.css', 'css/town.css', 'css/quest.css', 'js/quest.js', 'js/town.js', 'data/library.js', 'js/library.js',
   'js/furigana.js',
   'js/trip.js',
   'js/core.js',

@@ -1,8 +1,8 @@
 # えことば · 日语小旅行
 
-[安卓 APK](https://github.com/AI-fornow/ekotoba/releases/download/v5/ekotoba-v5.apk) · [离线 HTML](https://github.com/AI-fornow/ekotoba/releases/download/v5/ekotoba-standalone.html) · [发布说明](https://github.com/AI-fornow/ekotoba/releases/tag/v5)
+[安卓 APK](https://github.com/AI-fornow/ekotoba/releases/download/v6/ekotoba-v6.apk) · [离线 HTML](https://github.com/AI-fornow/ekotoba/releases/download/v6/ekotoba-standalone.html) · [发布说明](https://github.com/AI-fornow/ekotoba/releases/tag/v6)
 
-双击 `dist/ekotoba-standalone.html` 就能离线使用。第一次打开，从「旅程 → 动物公园」开始。先听读五个词，答对四题就能过第一关。想自己挑内容，直接进「练习」。
+双击 `dist/ekotoba-standalone.html` 就能离线使用。从首页的「出发探险」进入星渡群岛，或者在「旅程」向下滚动进入动物公园和小镇。想自己挑内容，直接进「练习」。
 
 ## 快速启动
 
@@ -10,11 +10,15 @@
 
 原创代码采用 [MIT](LICENSE)。230 张 [OpenMoji 插画](assets/img/CREDITS.md) 适用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)，在单文件版的设置页也能看到署名。
 
+## v6 · 星渡群岛
+
+从首页或「探险」进入。平假名、片假名、N5、N4 可以独立起步。先预习再对战，守卫考认读，首领考反向回忆。错题回流，三连击获得护盾，首通奖励 30 XP。进度随旅程备份。关卡逻辑在 js/quest.js，美术与样式在 js/quest.js 和 css/quest.css，运行 node tools/test-quest.mjs 检查。分级数据沿用 library/ 所列来源及协议。
+
 ## v5 · 潮见町
 
-从「小镇」进入海边街区。面包房开局营业，另外五处可选址开店，每家最多三级。每 5 XP 折算一枚金币，保留原经验和等级。三档建设价格为 10、30、65 枚。每家店有三条轮换订单，按设备当地日期切换，每天每店首次完成额外奖励 4 枚。答错会显示提示，可以重试。重置学习进度会同时重置小镇。
+从「旅程」下方的小镇入口进入海边街区。面包房开局营业，另外五处可选址开店，每家最多三级。每 5 XP 折算一枚金币，保留原经验和等级。三档建设价格为 10、30、65 枚。每家店有三条轮换订单，按设备当地日期切换，每天每店首次完成额外奖励 4 枚。答错会显示提示，可以重试。重置学习进度会同时重置小镇。
 
-安卓 8.0 及以上可以安装 ekotoba-v5.apk。内置网页，无需联网。朗读需要系统日语语音。旧网页用「成长 → 导出进度」保存 JSON，传到手机后打开应用用「成长 → 导入进度」恢复。导入替换当前进度，已有进度请先备份。自定义图片和自定义词库需单独管理。不要在未备份时卸载。
+安卓 8.0 及以上可以安装 ekotoba-v6.apk。内置网页，无需联网。朗读需要系统日语语音。旧网页用「成长 → 导出进度」保存 JSON，传到手机后打开应用用「成长 → 导入进度」恢复。导入替换当前进度，已有进度请先备份。自定义图片和自定义词库需单独管理。不要在未备份时卸载。
 
 开发入口为 js/town.js、css/town.css、tools/test-town.mjs。Android 原生外壳在 android/，使用本地 WebView、系统文件选择器和系统语音。构建前在项目根目录运行 node tools/build-single.mjs，再用 python android/build.py 输出路径.apk 私有签名目录。构建脚本使用 Windows 的 Android SDK 36.0.0 构建工具、android-37.0 平台和 JDK 23。首次构建会生成本地签名，覆盖安装需要沿用同一个签名目录。请勿把私钥和密码打包分发。
 

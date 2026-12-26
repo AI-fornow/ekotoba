@@ -1,0 +1,45 @@
+.quest button,.qbanner button{border:1px solid var(--line);border-radius:13px;padding:11px 9px;color:var(--ink);background:var(--surface);font:inherit;font-weight:650;cursor:pointer;overflow-wrap:anywhere}
+.quest button:hover:enabled{border-color:var(--accent)}
+.quest .qgo,.qbanner .qgo,.qtabs .qon{background:#08786c;color:white;border-color:transparent}
+.quest .qgo,.qbanner .qgo{width:100%;padding:14px;box-shadow:0 3px #07564e}
+.qbanner,.qbox{border-radius:21px;background:var(--surface);border:1px solid var(--line);padding:18px;min-width:0}
+.qbanner{display:grid;grid-template-columns:1.5fr 1fr;overflow:hidden;padding:0;background:#122d46;color:#fff}
+.qbanner>div:last-child{padding:20px;align-self:center}
+.qbanner small{color:#9ee4d2;letter-spacing:.12em}
+.qbanner h2,.qbox h2{margin:12px 0 16px;overflow-wrap:anywhere}
+.qbanner .qgo{background:#ffd16f;color:#172e44;box-shadow:0 3px #d98e44}
+.qscene{position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(#568fcf,#ffce99 68%);aspect-ratio:2.3;isolation:isolate}
+.land1{background:linear-gradient(#28255e,#c77bb6 66%)}.land2{background:linear-gradient(#338ea9,#b9efc9 65%)}.land3{background:linear-gradient(#554e93,#ffa089 70%)}
+.qbanner .qscene{border-radius:0;aspect-ratio:auto;min-height:170px}
+.qsky{position:absolute;width:100%;height:100%}
+.qhero,.qfoe{width:22%;position:absolute;bottom:21%;left:9%;animation:qfloat 1.9s ease-in-out infinite}
+.qfoe{left:auto;right:8%;animation-delay:-.7s;width:20%}.qfoe.boss{width:27%;right:5%}
+.qhero svg,.qfoe svg{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 0 #102d5355)}
+.qhud,.qrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.qhud{position:absolute;inset:10px 10px auto;font-size:13px;color:white}
+.qhud b{background:#10233edb;border-radius:9px;padding:6px 10px}
+.qhud b:first-child{color:#94ffe1}
+.win .qhero svg,.hurt .qfoe svg{animation:qstrike .45s ease-in-out}
+.hurt .qfoe svg{--dx:-125%}
+.win .qfoe svg,.hurt .qhero svg{animation:qhit .38s .19s}
+@keyframes qfloat{50%{transform:translateY(-5%)}}
+@keyframes qstrike{45%{transform:translateX(var(--dx,125%)) rotate(12deg)}}
+@keyframes qhit{30%,70%{transform:translateX(10%);filter:brightness(3)}50%{transform:translateX(-10%)}}
+@media(prefers-reduced-motion:reduce){.qscene *{animation:none!important}}
+.qtabs,.qopts{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.qtabs button{font-size:14px;padding-inline:1px}
+.quest strong{color:var(--accent);white-space:nowrap}
+.quest progress{width:100%;height:9px;accent-color:var(--accent);margin-top:10px}
+.quest button.qrow{width:100%;border:0;border-top:1px solid var(--line);border-radius:0;text-align:left;padding:14px 3px}
+.quest button.qrow:disabled{opacity:.54}
+.qrow span:last-child{text-align:right;font-size:14px;color:var(--muted)}
+.qbox>.qrow:first-of-type{margin-top:6px}
+.qcard{text-align:center}
+.qcard h2{font-size:clamp(22px,5vw,30px);justify-content:center;line-height:1.35}
+.qcard h2 button{font-size:17px;padding:6px 12px}
+.qopts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.qopts button{min-height:58px;background:var(--surface-2);line-height:1.35}
+.qopts button:only-child,.qopts button:nth-child(3):last-child{grid-column:1/-1}
+.qresult{margin-top:15px;color:var(--accent)}.qresult p{margin:6px 0 12px}
+@media(max-width:650px){.qbanner{grid-template-columns:1fr}.qbanner>div:last-child{padding:14px 18px 18px}.qbanner .qscene{min-height:0;aspect-ratio:2.5}.quest.trip{gap:10px}.qbox{padding:15px}.qhud{font-size:12px;inset:6px 6px auto}.qhud b{padding:4px 7px}.qbanner h2{margin:6px 0 12px}}
+
