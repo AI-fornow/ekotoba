@@ -300,7 +300,7 @@ written.push('index.html');
 const swFile = path.join(ROOT, 'sw.js');
 let sw = fs.readFileSync(swFile, 'utf8');
 const shell = [
-  './', 'index.html', 'manifest.webmanifest', 'css/app.css', 'css/trip.css', 'js/furigana.js', 'js/trip.js',
+  './', 'index.html', 'manifest.webmanifest', 'css/app.css', 'css/trip.css', 'css/library.css', 'css/town.css', 'js/town.js', 'data/library.js', 'js/library.js', 'js/furigana.js', 'js/trip.js',
   'js/core.js', 'js/game.js', 'js/grammar.js', 'js/scene.js', 'js/reading.js',
   'js/manage.js', 'js/main.js',
   ...dataList, 'data/custom.js',

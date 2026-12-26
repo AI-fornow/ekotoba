@@ -11,6 +11,7 @@
 
   /* ---------- 文件 / 图片工具 ---------- */
   A.downloadText = function (name, text) {
+    if(window.IslandApp){window.IslandApp.save(name,text);return;}
     const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);

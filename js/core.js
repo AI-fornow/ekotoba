@@ -379,6 +379,7 @@
     },
 
     init() {
+      if(window.IslandApp){this.ok=true;this.scan=()=>{this.picked=IslandApp.ready();this.voice=this.picked?{name:'系统日语语音'}:null;this.voices=[{}];};this.scan();this.speak=(text,rate)=>{if(!S.settings.sound)return false;IslandApp.say(String(text));return true;};return;}
       if (!this.ok) return;
       this.scan();
       if (speechSynthesis.addEventListener) {

@@ -18,3 +18,11 @@ assets/custom/
 *.db-*
 *.db.bak
 *progress*.json
+
+# Android local builds and signing material
+*.apk
+*.idsig
+*.pfx
+pass.txt
+android-private/
+__pycache__/

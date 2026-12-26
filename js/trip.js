@@ -126,7 +126,7 @@
     return `<div class="t-profile">
       <div class="t-portrait">${pic({img:JP_DECKS[0].icon})}</div>
       <div class="t-level"><div><b>Lv.${n}　${names[Math.min(5,Math.floor((n-1)/3))]}</b><small>${xp()%100} / 100 XP</small></div>${bar(xp()%100,100)}</div>
-      ${stat(st.n,'今日答题')}${stat(st.n?Math.round(100*st.ok/st.n)+'%':'—','今日正确率')}${stat(mastered()+'<em> / '+A.WORDS.length+'</em>','掌握词汇')}${stat(streak()+'<em> 天</em>','连续学习')}
+      ${stat(st.n,'今日答题')}${stat(st.n?Math.round(100*st.ok/st.n)+'%':'—','今日正确率')}${stat(mastered()+'<em> / '+A.WORDS.length+'</em>','图词掌握')}${stat(streak()+'<em> 天</em>','连续学习')}
       ${btn('成长记录'+I.next,'growth','','t-link profile-link')}</div>`;
   }
   function home() {
@@ -140,6 +140,8 @@
       </section><section class="t-panel t-daily"><h2>今日任务 <small>${n} / 3 完成</small></h2>
       ${todo.map(([label,v,max,act,icon])=>btn(`<i>${v>=max?I.check:I[icon]}</i><span>${label}<small>${Math.min(v,max)} / ${max}　·　+10 XP</small></span>${I.next}`,act,'','t-task '+(v>=max?'done':''))).join('')}
       </section></div>
+      ${A.Town.shortcut()}
+      ${A.Library.banner()}
       <section class="t-panel t-map"><h2>旅行路线 <small>${done} / ${all.length} 关已通过</small></h2>
       <div class="t-stations">${parts.map(q=>{
         const open=!next||q.num<=p.num, current=q===p&&next, complete=q.done===q.sets.length;
@@ -249,8 +251,8 @@
       const b=r.old;
       s.best[r.id]={last:n,high:Math.max(b?.high||0,n),pass:!!(b?.pass||r.passed),tries:(b?.tries||0)+1,
         missed:r.wrong.map(w=>w.key),date:todayKey()};
-      if(r.t&&r.passed&&!b?.pass)earned(15);
-      if(r.t&&++d.rounds===1)earned(10);
+      if((r.t||r.course)&&r.passed&&!b?.pass)earned(15);
+      if((r.t||r.course==="vocab")&&++d.rounds===1)earned(10);
       if(r.x&&++d.stories===1)earned(10);
     }
     announce(lv);
@@ -268,6 +270,7 @@
       <h1>${title}</h1><p>${summary}</p>
       <div class="t-metrics">${stat(n+' / '+total,'答对')}${stat('+'+(xp()-r.start),'获得 XP')}${stat('Lv.'+level(),level()>r.level?'升级了！':'当前等级')}</div>
       ${!r.x&&Object.values(state().memory).some(m=>m.day===todayKey()&&m.checked)?retention():''}
+      ${A.Town.shortcut()}
       ${fresh.length?'<div class="t-notice">新徽章　'+fresh.join(' · ')+'</div>':''}
       ${fixed.length?'<h2>这次答对了 · '+fixed.length+'</h2>'+list(fixed,'yes'):''}
       ${r.wrong.length?'<h2>再看一遍 · '+r.wrong.length+'</h2>'+list(r.wrong,'no'):''}
@@ -291,21 +294,23 @@
       <div class="t-metrics">${stat(corrected(),'纠正过的题')}${stat(lines.filter(Boolean).length+' / '+lines.length,'阅读答对 / 已测')}${stat(Object.keys(A.S.read).length,'标记已读')}</div>
       <div class="t-stage">${['未练','学习中','已掌握','熟练'].map((v,i)=>'<span>'+v+' '+stages[i]+'</span>').join('')}</div>
       ${btn(pool.length?'复习错词与到期词（'+pool.length+'）':'继续闯关',pool.length?'review':'go','','btn primary wide')}</section></div>
+      ${A.Town.shortcut()}
+      ${A.Library.banner(true)}
       <section class="t-panel"><h2>旅行徽章 <small>${all.filter(([k])=>s.badges[k]).length} / ${all.length} 已解锁</small></h2>
       <div class="t-badges">${all.map(([k,name,desc,n,max,icon])=>`<div class="${s.badges[k]?'won':''}"><i>${I[icon]}</i><b>${name}</b><small>${desc}</small><small>${s.badges[k]||Math.min(n,max)+' / '+max}</small></div>`).join('')}</div></section>
       ${fixed.length?'<section class="t-panel"><h2>曾经答错，最近答对的词</h2>'+list(fixed.slice(-8),'yes')+'</section>':''}
       <section class="t-panel"><h2>词汇复测 <small>同一组词，随机顺序</small></h2>
       ${history.length?history.map(t=>{const b=s.best[t.id];return btn('<span>'+e(t.station.title)+' · 第 '+(t.i+1)+' 关<small>最近 '+b.last+'/'+t.items.length+'　最佳 '+b.high+'/'+t.items.length+'　共 '+b.tries+' 次</small></span>复测'+I.next,'again',t.station.num+','+t.i,'t-row');}).join(''):'<p>完成第一关后，这里就会出现你的分数和复测入口。</p>'+btn('开始第一关'+I.next,'go')}</section>
       <details class="t-panel"><summary>如何计算进度与经验？</summary>
-      <p>每天每道题首次答对 +5 XP，完成每项今日任务 +10 XP，首次通过每关 +15 XP。每 100 XP 升一级。旧版答题记录保留，升级前的练习不补发经验。</p>
+      <p>图词和分级练习分开统计，同一词可能在两条路线出现。每天每道题首次答对 +5 XP，完成每项今日任务 +10 XP，首次通过每关 +15 XP。每 100 XP 升一级。旧版答题记录保留，升级前的练习不补发经验。</p>
       <p>词汇沿用原有 0–5 级熟悉度，答对加一级、答错减一级。3–4 级为已掌握，5 级为熟练，顶部掌握数包含两者。闪卡自评也计入统计。阅读按每句最近一次选择计分，已读标记单独记录。</p>
-      <p>「隔天还记得」只统计旅程中的词汇关卡和错词复习。上一个练习日最后答对、今天首次无预习复测的词进入分母。当天重试不改写这个结果。</p>
+      <p>「隔天还记得」统计图词和分级词典中的词汇关卡及复习。上一个练习日最后答对、今天首次无预习复测的词进入分母。当天重试不改写这个结果。</p>
       <p>复习优先安排最近答错的词，其次为已到期的词，每轮最多 6 个。词汇复测对比的是同一组的成绩，不代表 JLPT 等级。</p></details>
       ${backupPanel()}`,'report');
   }
 
   function backupPanel(){
-    return `<section class="t-backup"><b>学习存档</b><p>备份答题、已读、关卡与成就。自定义词库和图片请在「词库」单独管理。</p>
+    return `<section class="t-backup"><b>学习存档</b><p>备份小镇、答题、已读、关卡与成就。自定义词库和图片请在「词库」单独管理。</p>
       ${btn(I.download+'导出进度','export','','btn sm')} ${btn(I.upload+'导入进度','import','','btn sm')}</section>`;
   }
   function backup(){
@@ -325,7 +330,7 @@
     const {progress,read,stats,trip:t}=obj;
     if(obj.format!=='ekotoba-trip-1'||!valid(progress,p=>map(p)&&['n','ok','bad','lvl','last','due'].every(k=>num(p[k]))&&p.lvl<=5)||
       !valid(read,num)||!map(stats)||!num(stats.total)||!num(stats.correct)||!valid(stats.days,(d,k)=>date(k)&&num(d.n)&&num(d.ok))||
-      !map(t)||!valid(t.memory,m=>date(m.day)&&bool(m.last)&&bool(m.checked)&&bool(m.kept))||!num(t.xp)||!num(t.base)||!valid(t.last,bool)||!valid(t.lines,bool)||!valid(t.fixes,date)||!valid(t.badges,date)||
+      !map(t)||!A.Town.valid(t.town)||!valid(t.memory,m=>date(m.day)&&bool(m.last)&&bool(m.checked)&&bool(m.kept))||!num(t.xp)||!num(t.base)||!valid(t.last,bool)||!valid(t.lines,bool)||!valid(t.fixes,date)||!valid(t.badges,date)||
       !valid(t.days,(d,k)=>date(k)&&strList(d.keys)&&num(d.rounds)&&num(d.stories)&&bool(d.active)&&num(d.xp)&&num(d.end))||
       !valid(t.best,b=>num(b.last)&&num(b.high)&&num(b.tries)&&bool(b.pass)&&strList(b.missed)&&date(b.date))) throw Error();
     if(!window.confirm('用备份中的 '+stats.total+' 次答题、'+t.xp+' XP 覆盖当前学习进度？词库和设置会保留。'))return;
@@ -386,7 +391,7 @@
     });
     window.addEventListener('pagehide',A.saveNow);
   }
-  A.Trip={home,growth,init,answer,read,mark,readCount,readButton,receipt,xp,backupPanel,stop(){run=null;}};
+  A.Trip={home,growth,init,settle,remember,answer,read,mark,readCount,readButton,receipt,xp,backupPanel,stop(){run=null;}};
 
   // 原创车窗风景，所有图形随离线版内联。
   function landscape(){
@@ -441,4 +446,3 @@
     </svg>`;
   }
 })();
-

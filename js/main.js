@@ -76,7 +76,7 @@
     if (!A.storageOK) {
       html += '<div class="banner warn">浏览器不让本地存储，学习进度和自定义内容这次不会被保存。</div>';
     }
-    if (location.protocol !== 'file:') html += installCardHtml();
+    if (!window.IslandApp && location.protocol !== 'file:') html += installCardHtml();
 
     html += '<section class="hero">' +
       '<div class="hero-main">' +
@@ -221,7 +221,7 @@
           '</select></label>' +
         '</div>' +
         '<p class="hint">朗读用的是手机/电脑自带的日语语音。如果读出来是中文腔，说明设备没装日语语音。</p>' +
-        A.Trip.backupPanel() + voicePanel() +
+        A.Library.credit() + A.Trip.backupPanel() + voicePanel() +
         '<p class="hint">插画 © <a href="https://openmoji.org/" target="_blank" rel="noopener noreferrer">OpenMoji</a> / HfG Schwäbisch Gmünd · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></p>' +
       '</div>' +
       '<div class="modal-foot">' +
@@ -233,14 +233,17 @@
 
   /* ---------- 路由 ---------- */
   A.go = function (r) {
-    if (r !== 'trip' && r !== 'growth' && r !== 'home' && r !== 'grammar' && r !== 'reading' && r !== 'scene' && r !== 'manage') r = 'home';
+    if (r !== 'town' && r !== 'library' && r !== 'trip' && r !== 'growth' && r !== 'home' && r !== 'grammar' && r !== 'reading' && r !== 'scene' && r !== 'manage') r = 'home';
     A.Game.stop();
     A.Reading.stopPlay();
     A.Trip.stop();
+    A.Library.stop();
     window.scrollTo(0,0);
     route = r;
     $$('#nav button').forEach((b) => b.classList.toggle('on', b.dataset.nav === r));
     if (r === 'home') renderHome();
+    else if (r === 'town') A.Town.show();
+    else if (r === 'library') A.Library.show();
     else if (r === 'trip') A.Trip.home();
     else if (r === 'growth') A.Trip.growth();
     else if (r === 'grammar') A.Grammar.list();

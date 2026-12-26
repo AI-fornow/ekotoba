@@ -42,7 +42,7 @@
   function render() {
     const v = $('#view');
     let html = '<div class="page gram">' +
-      '<div class="page-head"><div><h1>语法</h1>' +
+      '<div class="page-head"><div><h1>语法</h1><button class="t-link" data-lib="jump" data-value="grammar">打开 N5 / N4 分级语法 →</button>' +
       '<p>句型给骨架，换个词就能造新句；直译陷阱告诉你哪些话中文能说、日语不能这么说。</p></div>' +
       '<div class="seg" id="g-tabs">' +
         '<button data-tab="patterns" class="' + (st.tab === 'patterns' ? 'on' : '') + '">句型</button>' +

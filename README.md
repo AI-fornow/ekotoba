@@ -1,5 +1,7 @@
 # えことば · 日语小旅行
 
+[安卓 APK](https://github.com/AI-fornow/ekotoba/releases/download/v5/ekotoba-v5.apk) · [离线 HTML](https://github.com/AI-fornow/ekotoba/releases/download/v5/ekotoba-standalone.html) · [发布说明](https://github.com/AI-fornow/ekotoba/releases/tag/v5)
+
 双击 `dist/ekotoba-standalone.html` 就能离线使用。第一次打开，从「旅程 → 动物公园」开始。先听读五个词，答对四题就能过第一关。想自己挑内容，直接进「练习」。
 
 ## 快速启动
@@ -7,6 +9,28 @@
 可直接使用上面的离线文件，也可以用 Node.js 24 运行 `node tools/serve.mjs`，再打开 [本机页面](http://127.0.0.1:5173/)。浏览器端无需 npm 依赖。
 
 原创代码采用 [MIT](LICENSE)。230 张 [OpenMoji 插画](assets/img/CREDITS.md) 适用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)，在单文件版的设置页也能看到署名。
+
+## v5 · 潮见町
+
+从「小镇」进入海边街区。面包房开局营业，另外五处可选址开店，每家最多三级。每 5 XP 折算一枚金币，保留原经验和等级。三档建设价格为 10、30、65 枚。每家店有三条轮换订单，按设备当地日期切换，每天每店首次完成额外奖励 4 枚。答错会显示提示，可以重试。重置学习进度会同时重置小镇。
+
+安卓 8.0 及以上可以安装 ekotoba-v5.apk。内置网页，无需联网。朗读需要系统日语语音。旧网页用「成长 → 导出进度」保存 JSON，传到手机后打开应用用「成长 → 导入进度」恢复。导入替换当前进度，已有进度请先备份。自定义图片和自定义词库需单独管理。不要在未备份时卸载。
+
+开发入口为 js/town.js、css/town.css、tools/test-town.mjs。Android 原生外壳在 android/，使用本地 WebView、系统文件选择器和系统语音。构建前在项目根目录运行 node tools/build-single.mjs，再用 python android/build.py 输出路径.apk 私有签名目录。构建脚本使用 Windows 的 Android SDK 36.0.0 构建工具、android-37.0 平台和 JDK 23。首次构建会生成本地签名，覆盖安装需要沿用同一个签名目录。请勿把私钥和密码打包分发。
+
+## v4 · 分级学习
+
+点首页「分级学习」或顶部「分级」，切换 N5 / N4，再选词典、语法或例句。可以按推荐顺序学，也可直接点开一组。第一次学习先看卡片，再答题。再次选同一组会直接复测。每组答对至少 75% 通过，首次通过加 15 XP。各栏都有独立的「错题与到期」和掌握记录。顶部「图词掌握」仅计算原有图词，分级进度在成长页另列。
+
+| 分级 | 词条 | 语法用法 | 中日对照例句 | 组数 |
+|---|---:|---:|---:|---:|
+| N5 | 674 | 81 | 178 | 157 |
+| N4 | 630 | 98 | 195 | 155 |
+| 合计 | 1304 | 179 | 373 | 312 |
+
+例句含语法用例 179 句和 Tatoeba 194 句。原图词中有 128 项与分级词典的日文表记和读音同时一致。分级为社区估计。中文由 AI 编写并抽查，未由日语教师逐条审校。
+
+分级数据改编自 [OpenJLPT](https://github.com/evanclan/OpenJLPT)，使用 Jonathan Waller 的分级、EDRDG 的 [JMdict](https://www.edrdg.org/edrdg/licence.html)、OpenJLPT 贡献者的语法资料及 Tatoeba 贡献者的日文原句。分级衍生数据按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 共享。详见 [来源、署名、校订和更新流程](library/README.md)。原图词及文章仍从 SQLite 导出，新增分级内容以 library/entries.json 和 library/ruby.json 为准。
 
 ## 怎样看出进步
 
