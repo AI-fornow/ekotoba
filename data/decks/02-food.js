@@ -1,0 +1,51 @@
+/* 自动生成，请勿手改。
+ * 来源：db/ekotoba.db（词包 food）
+ * 改内容请改数据库，然后跑 node tools/db-export.mjs
+ */
+window.JP_DECKS.push({
+  id: 'food',
+  name: '食べ物',
+  kana: 'たべもの',
+  nameZh: '食物',
+  icon: 'assets/img/1F363.svg',
+  words: [
+    { id:'gohan', ja:'ご飯', kana:'ごはん', romaji:'gohan', zh:'米饭', img:'assets/img/1F35A.svg', ex:['ご飯を食べます。','ごはんをたべます。','吃饭。'] },
+    { id:'pan', ja:'パン', kana:'パン', romaji:'pan', zh:'面包', img:'assets/img/1F35E.svg', ex:['朝ごはんはパンです。','あさごはんはパンです。','早饭是面包。'] },
+    { id:'ramen', ja:'ラーメン', kana:'ラーメン', romaji:'rāmen', zh:'拉面', img:'assets/img/1F35C.svg', ex:['ラーメンを食べる。','ラーメンをたべる。','吃拉面。'] },
+    { id:'sushi', ja:'寿司', kana:'すし', romaji:'sushi', zh:'寿司', img:'assets/img/1F363.svg', ex:['寿司が大好き。','すしがだいすき。','最喜欢寿司。'] },
+    { id:'tamago', ja:'卵', kana:'たまご', romaji:'tamago', zh:'鸡蛋', img:'assets/img/1F95A.svg', ex:['卵を割る。','たまごをわる。','打鸡蛋。'] },
+    { id:'gyuunyuu', ja:'牛乳', kana:'ぎゅうにゅう', romaji:'gyūnyū', zh:'牛奶', img:'assets/img/1F95B.svg', ex:['牛乳を飲む。','ぎゅうにゅうをのむ。','喝牛奶。'] },
+    { id:'chiizu', ja:'チーズ', kana:'チーズ', romaji:'chīzu', zh:'奶酪', img:'assets/img/1F9C0.svg', ex:['チーズが好き。','チーズがすき。','喜欢奶酪。'] },
+    { id:'niku', ja:'肉', kana:'にく', romaji:'niku', zh:'肉', img:'assets/img/1F356.svg', ex:['肉を焼く。','にくをやく。','烤肉。'] },
+    { id:'toriniku', ja:'鶏肉', kana:'とりにく', romaji:'toriniku', zh:'鸡肉', img:'assets/img/1F357.svg', ex:['鶏肉を揚げる。','とりにくをあげる。','炸鸡肉。'] },
+    { id:'ringo', ja:'林檎', kana:'りんご', romaji:'ringo', zh:'苹果', img:'assets/img/1F34E.svg', ex:['りんごを一つ。','りんごをひとつ。','一个苹果。'] },
+    { id:'nashi', ja:'梨', kana:'なし', romaji:'nashi', zh:'梨', img:'assets/img/1F350.svg', ex:['梨は甘い。','なしはあまい。','梨很甜。'] },
+    { id:'momo', ja:'桃', kana:'もも', romaji:'momo', zh:'桃子', img:'assets/img/1F351.svg', ex:['桃が食べたい。','もがたべたい。','想吃桃子。'] },
+    { id:'ichigo', ja:'苺', kana:'いちご', romaji:'ichigo', zh:'草莓', img:'assets/img/1F353.svg', ex:['いちごケーキ。','いちごケーキ。','草莓蛋糕。'] },
+    { id:'budou', ja:'葡萄', kana:'ぶどう', romaji:'budō', zh:'葡萄', img:'assets/img/1F347.svg', ex:['ぶどうジュース。','ぶどうジュース。','葡萄汁。'] },
+    { id:'banana', ja:'バナナ', kana:'バナナ', romaji:'banana', zh:'香蕉', img:'assets/img/1F34C.svg', ex:['バナナを剥く。','バナナをむく。','剥香蕉。'] },
+    { id:'mikan', ja:'蜜柑', kana:'みかん', romaji:'mikan', zh:'橘子', img:'assets/img/1F34A.svg', ex:['みかんは冬。','みかんはふゆ。','橘子是冬天的。'] },
+    { id:'remon', ja:'レモン', kana:'レモン', romaji:'remon', zh:'柠檬', img:'assets/img/1F34B.svg', ex:['レモンは酸っぱい。','レモンはすっぱい。','柠檬很酸。'] },
+    { id:'suika', ja:'西瓜', kana:'すいか', romaji:'suika', zh:'西瓜', img:'assets/img/1F349.svg', ex:['すいか割り。','すいかわり。','切西瓜比赛。'] },
+    { id:'sakuranbo', ja:'桜ん坊', kana:'さくらんぼ', romaji:'sakuranbo', zh:'樱桃', img:'assets/img/1F352.svg', ex:['さくらんぼが赤い。','さくらんぼがあかい。','樱桃是红的。'] },
+    { id:'ninjin', ja:'人参', kana:'にんじん', romaji:'ninjin', zh:'胡萝卜', img:'assets/img/1F955.svg', ex:['にんじんが嫌い。','にんじんがきらい。','讨厌胡萝卜。'] },
+    { id:'tomato', ja:'トマト', kana:'トマト', romaji:'tomato', zh:'番茄', img:'assets/img/1F345.svg', ex:['トマトソース。','トマトソース。','番茄酱。'] },
+    { id:'jagaimo', ja:'じゃがいも', kana:'じゃがいも', romaji:'jagaimo', zh:'土豆', img:'assets/img/1F954.svg', ex:['じゃがいもを茹でる。','じゃがいもをゆでる。','煮土豆。'] },
+    { id:'toumorokoshi', ja:'とうもろこし', kana:'とうもろこし', romaji:'tōmorokoshi', zh:'玉米', img:'assets/img/1F33D.svg', ex:['とうもろこしは甘い。','とうもろこしはあまい。','玉米很甜。'] },
+    { id:'kinoko', ja:'茸', kana:'きのこ', romaji:'kinoko', zh:'蘑菇', img:'assets/img/1F344.svg', ex:['きのこ狩り。','きのこがり。','采蘑菇。'] },
+    { id:'keeki', ja:'ケーキ', kana:'ケーキ', romaji:'kēki', zh:'蛋糕', img:'assets/img/1F370.svg', ex:['ケーキを切る。','ケーキをきる。','切蛋糕。'] },
+    { id:'chokoreeto', ja:'チョコレート', kana:'チョコレート', romaji:'chokorēto', zh:'巧克力', img:'assets/img/1F36B.svg', ex:['チョコを贈る。','チョコをおくる。','送巧克力。'] },
+    { id:'aisu', ja:'アイスクリーム', kana:'アイスクリーム', romaji:'aisukurīmu', zh:'冰淇淋', img:'assets/img/1F366.svg', ex:['アイスを食べる。','アイスをたべる。','吃冰淇淋。'] },
+    { id:'donatsu', ja:'ドーナツ', kana:'ドーナツ', romaji:'dōnatsu', zh:'甜甜圈', img:'assets/img/1F369.svg', ex:['ドーナツ一個。','ドーナツいっこ。','一个甜甜圈。'] },
+    { id:'kukkii', ja:'クッキー', kana:'クッキー', romaji:'kukkī', zh:'饼干', img:'assets/img/1F36A.svg', ex:['クッキーを焼く。','クッキーをやく。','烤饼干。'] },
+    { id:'kyandi', ja:'キャンディ', kana:'キャンディ', romaji:'kyandi', zh:'糖果', img:'assets/img/1F36C.svg', ex:['キャンディをなめる。','キャンディをなめる。','含糖果。'] },
+    { id:'bento', ja:'弁当', kana:'べんとう', romaji:'bentō', zh:'便当', img:'assets/img/1F371.svg', ex:['弁当を作る。','べんとうをつくる。','做便当。'] },
+    { id:'karee', ja:'カレー', kana:'カレー', romaji:'karē', zh:'咖喱饭', img:'assets/img/1F35B.svg', ex:['カレーが好き。','カレーがすき。','喜欢咖喱。'] },
+    { id:'piza', ja:'ピザ', kana:'ピザ', romaji:'piza', zh:'披萨', img:'assets/img/1F355.svg', ex:['ピザを注文する。','ピザをちゅうもんする。','订披萨。'] },
+    { id:'baagaa', ja:'ハンバーガー', kana:'ハンバーガー', romaji:'hanbāgā', zh:'汉堡', img:'assets/img/1F354.svg', ex:['ハンバーガーとポテト。','ハンバーガーとポテト。','汉堡和薯条。'] },
+    { id:'furaido', ja:'フライドポテト', kana:'フライドポテト', romaji:'furaido poteto', zh:'薯条', img:'assets/img/1F35F.svg', ex:['ポテトを揚げる。','ポテトをあげる。','炸薯条。'] },
+    { id:'yakizakana', ja:'焼き魚', kana:'やきざかな', romaji:'yakizakana', zh:'烤鱼', img:'assets/img/1F362.svg', ex:['焼き魚が好き。','やきざかながすき。','喜欢烤鱼。'] },
+    { id:'onigiri', ja:'おにぎり', kana:'おにぎり', romaji:'onigiri', zh:'饭团', img:'assets/img/1F359.svg', ex:['おにぎりを握る。','おにぎりをにぎる。','捏饭团。'] },
+    { id:'gyoza', ja:'餃子', kana:'ぎょうざ', romaji:'gyōza', zh:'饺子', img:'assets/img/1F95F.svg', ex:['餃子を焼く。','ぎょうざをやく。','煎饺子。'] }
+  ]
+});

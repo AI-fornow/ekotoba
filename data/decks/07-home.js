@@ -1,0 +1,50 @@
+/* 自动生成，请勿手改。
+ * 来源：db/ekotoba.db（词包 home）
+ * 改内容请改数据库，然后跑 node tools/db-export.mjs
+ */
+window.JP_DECKS.push({
+  id: 'home',
+  name: '家',
+  kana: 'いえ',
+  nameZh: '居家',
+  icon: 'assets/img/1F3E0.svg',
+  words: [
+    { id:'ie', ja:'家', kana:'いえ', romaji:'ie', zh:'家', img:'assets/img/1F3E0.svg', ex:['家に帰る。','いえにかえる。','回家。'] },
+    { id:'doa', ja:'ドア', kana:'ドア', romaji:'doa', zh:'门', img:'assets/img/1F6AA.svg', ex:['ドアを閉める。','ドアをしめる。','关门。'] },
+    { id:'mado', ja:'窓', kana:'まど', romaji:'mado', zh:'窗户', img:'assets/img/1FA9F.svg', ex:['窓を開ける。','まどをあける。','开窗。'] },
+    { id:'isu', ja:'椅子', kana:'いす', romaji:'isu', zh:'椅子', img:'assets/img/1FA91.svg', ex:['椅子に座る。','いすにすわる。','坐在椅子上。'] },
+    { id:'beddo', ja:'ベッド', kana:'ベッド', romaji:'beddo', zh:'床', img:'assets/img/1F6CF.svg', ex:['ベッドで寝る。','ベッドでねる。','睡在床上。'] },
+    { id:'toire', ja:'トイレ', kana:'トイレ', romaji:'toire', zh:'厕所', img:'assets/img/1F6BD.svg', ex:['トイレはどこ。','トイレはどこ。','厕所在哪。'] },
+    { id:'ofuro', ja:'お風呂', kana:'おふろ', romaji:'ofuro', zh:'浴室', img:'assets/img/1F6C1.svg', ex:['お風呂に入る。','おふろにはいる。','洗澡。'] },
+    { id:'kagi', ja:'鍵', kana:'かぎ', romaji:'kagi', zh:'钥匙', img:'assets/img/1F511.svg', ex:['鍵をなくした。','かぎをなくした。','钥匙丢了。'] },
+    { id:'kasa', ja:'傘', kana:'かさ', romaji:'kasa', zh:'伞', img:'assets/img/2602.svg', ex:['傘をさす。','かさをさす。','打伞。'] },
+    { id:'tokei', ja:'時計', kana:'とけい', romaji:'tokei', zh:'钟表', img:'assets/img/1F552.svg', ex:['時計を見る。','とけいをみる。','看表。'] },
+    { id:'denwa', ja:'電話', kana:'でんわ', romaji:'denwa', zh:'电话', img:'assets/img/1F4DE.svg', ex:['電話をかける。','でんわをかける。','打电话。'] },
+    { id:'terebi', ja:'テレビ', kana:'テレビ', romaji:'terebi', zh:'电视', img:'assets/img/1F4FA.svg', ex:['テレビを見る。','テレビをみる。','看电视。'] },
+    { id:'kamera', ja:'カメラ', kana:'カメラ', romaji:'kamera', zh:'相机', img:'assets/img/1F4F7.svg', ex:['カメラで撮る。','カメラでとる。','用相机拍。'] },
+    { id:'pasokon', ja:'パソコン', kana:'パソコン', romaji:'pasokon', zh:'电脑', img:'assets/img/1F4BB.svg', ex:['パソコンで仕事。','パソコンでしごと。','用电脑工作。'] },
+    { id:'sumaho', ja:'スマホ', kana:'スマホ', romaji:'sumaho', zh:'手机', img:'assets/img/1F4F1.svg', ex:['スマホを充電する。','スマホをじゅうでんする。','给手机充电。'] },
+    { id:'hon', ja:'本', kana:'ほん', romaji:'hon', zh:'书', img:'assets/img/1F4D5.svg', ex:['本を読む。','ほんをよむ。','读书。'] },
+    { id:'nooto', ja:'ノート', kana:'ノート', romaji:'nōto', zh:'笔记本', img:'assets/img/1F4D3.svg', ex:['ノートに書く。','ノートにかく。','写在笔记本上。'] },
+    { id:'enpitsu', ja:'鉛筆', kana:'えんぴつ', romaji:'enpitsu', zh:'铅笔', img:'assets/img/270F.svg', ex:['鉛筆で書く。','えんぴつでかく。','用铅笔写。'] },
+    { id:'kami_paper', ja:'紙', kana:'かみ', romaji:'kami', zh:'纸', img:'assets/img/1F4C4.svg', ex:['紙を折る。','かみをおる。','折纸。'] },
+    { id:'kaban', ja:'鞄', kana:'かばん', romaji:'kaban', zh:'包', img:'assets/img/1F45C.svg', ex:['鞄を持つ。','かばんをもつ。','拿包。'] },
+    { id:'kutsu', ja:'靴', kana:'くつ', romaji:'kutsu', zh:'鞋', img:'assets/img/1F45F.svg', ex:['靴を履く。','くつをはく。','穿鞋。'] },
+    { id:'fuku', ja:'服', kana:'ふく', romaji:'fuku', zh:'衣服', img:'assets/img/1F455.svg', ex:['服を着る。','ふくをきる。','穿衣服。'] },
+    { id:'megane', ja:'眼鏡', kana:'めがね', romaji:'megane', zh:'眼镜', img:'assets/img/1F453.svg', ex:['眼鏡をかける。','めがねをかける。','戴眼镜。'] },
+    { id:'boushi', ja:'帽子', kana:'ぼうし', romaji:'bōshi', zh:'帽子', img:'assets/img/1F9E2.svg', ex:['帽子をかぶる。','ぼうしをかぶる。','戴帽子。'] },
+    { id:'hashi', ja:'箸', kana:'はし', romaji:'hashi', zh:'筷子', img:'assets/img/1F962.svg', ex:['箸を使う。','はしをつかう。','用筷子。'] },
+    { id:'fooku', ja:'フォーク', kana:'フォーク', romaji:'fōku', zh:'叉子', img:'assets/img/1F374.svg', ex:['フォークで食べる。','フォークでたべる。','用叉子吃。'] },
+    { id:'naifu', ja:'ナイフ', kana:'ナイフ', romaji:'naifu', zh:'刀', img:'assets/img/1F52A.svg', ex:['ナイフで切る。','ナイフできる。','用刀切。'] },
+    { id:'gurasu', ja:'グラス', kana:'グラス', romaji:'gurasu', zh:'玻璃杯', img:'assets/img/1F943.svg', ex:['グラスに注ぐ。','グラスにつぐ。','倒进杯子里。'] },
+    { id:'denki', ja:'電気', kana:'でんき', romaji:'denki', zh:'电灯', img:'assets/img/1F4A1.svg', ex:['電気を消す。','でんきをけす。','关灯。'] },
+    { id:'tegami', ja:'手紙', kana:'てがみ', romaji:'tegami', zh:'信', img:'assets/img/2709.svg', ex:['手紙を書く。','てがみをかく。','写信。'] },
+    { id:'chizu', ja:'地図', kana:'ちず', romaji:'chizu', zh:'地图', img:'assets/img/1F5FA.svg', ex:['地図を見る。','ちずをみる。','看地图。'] },
+    { id:'kagami', ja:'鏡', kana:'かがみ', romaji:'kagami', zh:'镜子', img:'assets/img/1FA9E.svg', ex:['鏡を見る。','かがみをみる。','照镜子。'] },
+    { id:'rousoku', ja:'蝋燭', kana:'ろうそく', romaji:'rōsoku', zh:'蜡烛', img:'assets/img/1F56F.svg', ex:['蝋燭を灯す。','ろうそくをともす。','点蜡烛。'] },
+    { id:'denchi', ja:'電池', kana:'でんち', romaji:'denchi', zh:'电池', img:'assets/img/1F50B.svg', ex:['電池が切れる。','でんちがきれる。','电池没电了。'] },
+    { id:'hasami', ja:'はさみ', kana:'はさみ', romaji:'hasami', zh:'剪刀', img:'assets/img/2702.svg', ex:['はさみで切る。','はさみできる。','用剪刀剪。'] },
+    { id:'sentaku', ja:'洗濯', kana:'せんたく', romaji:'sentaku', zh:'洗衣服', img:'assets/img/1F9FA.svg', ex:['洗濯物を干す。','せんたくものをほす。','晾衣服。'] },
+    { id:'souji', ja:'掃除', kana:'そうじ', romaji:'sōji', zh:'打扫', img:'assets/img/1F9F9.svg', ex:['部屋を掃除する。','へやをそうじする。','打扫房间。'] }
+  ]
+});

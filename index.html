@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>えことば · 日语小旅行</title>
+<meta name="description" content="用词汇闯关、短文挑战和错题复测记录你的进步。">
+
+<!-- PWA：可以装到手机主屏幕，离线也能用 -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#087b71">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="えことば">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%234a5fd4'/%3E%3Cpath d='M9 17.5c2.2 4.4 4.4 6.6 6.6 6.6s4.4-2.2 6.6-6.6' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='11.5' cy='11.5' r='2.1' fill='%23fff'/%3E%3Ccircle cx='20.5' cy='11.5' r='2.1' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/trip.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand" data-nav="trip" role="button" tabindex="0">
+    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+      <rect x="2" y="2" width="28" height="28" rx="8" fill="currentColor"/>
+      <path d="M9 17.5c2.2 4.4 4.4 6.6 6.6 6.6s4.4-2.2 6.6-6.6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="11.5" cy="11.5" r="2.1" fill="#fff"/>
+      <circle cx="20.5" cy="11.5" r="2.1" fill="#fff"/>
+    </svg>
+    <div class="brand-text">
+      <b>えことば</b>
+      <span>日语小旅行</span>
+    </div>
+  </div>
+
+  <nav class="tabs" id="nav">
+    <button data-nav="trip" class="on">旅程</button>
+    <button data-nav="home">练习</button>
+    <button data-nav="grammar">语法</button>
+    <button data-nav="reading">阅读</button>
+    <button data-nav="scene">场景</button>
+    <button data-nav="manage">词库</button>
+    <button data-nav="growth">成长</button>
+  </nav>
+
+  <button class="icon-btn" id="btn-settings" title="设置" aria-label="设置"></button>
+</header>
+
+<main id="view" class="view"></main>
+
+<div id="modal-root"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<noscript><p style="padding:24px">这个工具需要启用 JavaScript。</p></noscript>
+
+<!-- 数据：下面这一段由 node tools/db-export.mjs 自动生成，不要手改。
+     想加词包 / 改单词，请改数据库（见 README「数据库」一节），再重新导出。 -->
+<!-- AUTO-DATA:BEGIN -->
+<script src="data/index.js"></script>
+<script src="data/decks/01-animals.js"></script>
+<script src="data/decks/02-food.js"></script>
+<script src="data/decks/03-drinks.js"></script>
+<script src="data/decks/04-transport.js"></script>
+<script src="data/decks/05-nature.js"></script>
+<script src="data/decks/06-body.js"></script>
+<script src="data/decks/07-home.js"></script>
+<script src="data/decks/08-places.js"></script>
+<script src="data/decks/09-actions.js"></script>
+<script src="data/decks/10-colors.js"></script>
+<script src="data/decks/11-time.js"></script>
+<script src="data/decks/12-people.js"></script>
+<script src="data/scenes.js"></script>
+<script src="data/grammar/index.js"></script>
+<script src="data/grammar/patterns.js"></script>
+<script src="data/grammar/literal.js"></script>
+<script src="data/reading.js"></script>
+<!-- AUTO-DATA:END -->
+
+<!-- 自定义层：这是你自己的文件，不会被导出覆盖。
+     在应用「词库」里改完点「导出 custom.js」，覆盖这个文件即可永久生效。 -->
+<script src="data/custom.js"></script>
+
+<!-- 应用 -->
+<script src="js/core.js"></script>
+<script src="js/furigana.js"></script>
+<script src="js/game.js"></script>
+<script src="js/grammar.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/reading.js"></script>
+<script src="js/manage.js"></script>
+<script src="js/trip.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
