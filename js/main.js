@@ -270,9 +270,6 @@
       if (b) A.go(b.dataset.nav);
     });
     $('.brand').addEventListener('click', () => A.go('trip'));
-    $('.brand').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); A.go('trip'); }
-    });
     $('#btn-settings').innerHTML = ICON.gear;
     $('#btn-settings').addEventListener('click', openSettings);
 

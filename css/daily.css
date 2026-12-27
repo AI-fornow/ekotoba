@@ -1,0 +1,17 @@
+.topbar .brand{flex:none;border:0;background:none;padding:0;border-radius:12px}
+.brand img{display:block;width:46px;height:46px}
+#daily{display:grid;gap:3px;padding:2px 0;min-width:0;max-width:380px;text-align:left;color:var(--ink);background:none;border:0;line-height:1.4}
+#daily b{font-size:16px;letter-spacing:.025em}
+#daily b:after{content:"›";display:inline-block;margin-left:8px;color:var(--accent)}
+#daily span{font-size:13px;color:var(--muted)}
+#daily:hover b{color:var(--accent)}
+.daily-detail{text-align:center;padding:26px 22px}
+.daily-detail h2{font-size:23px;margin:8px 0}
+.daily-detail div{color:var(--accent);font-size:15px}
+.daily-detail p{font-weight:650;font-size:17px}
+.daily-detail small{display:block;text-align:left;color:var(--muted);background:var(--surface-2);border-radius:14px;padding:14px 18px;margin:18px auto 24px;max-width:420px;line-height:1.75}
+#nav{flex-shrink:0}
+@media(max-width:970px){.topbar{gap:12px}}
+@media(max-width:800px){#daily{flex:1;max-width:none}.brand img{width:40px;height:40px}#daily b{font-size:15px}#daily span{font-size:12px}.topbar{gap:10px}.topbar #btn-settings{flex:none}}
+@media(max-width:360px){.topbar{gap:7px;padding-inline:10px}#daily b{font-size:14px}}
+

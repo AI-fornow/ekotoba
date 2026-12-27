@@ -105,8 +105,10 @@
       <p>${run.old?'上次 '+run.old.last+' 题答对，最好成绩 '+run.old.high+' 题。':'先熟悉本组内容，点喇叭听读音。'}</p>
       ${button('quiz','开始挑战'+I.next,'','t-cta wide')}${items.map(card).join('')}${button('quiz','开始挑战'+I.next,'','t-cta wide')}</section>`);
   }
+  const readings={'の方が':'のほうが','の中で':'のなかで','一番':'いちばん','前に':'まえに','後で':'あとで','行く':'いく','好き':'すき','嫌い':'きらい','上手':'じょうず','下手':'へた','全然':'ぜんぜん','何':'なに','誰':'だれ','間':'あいだ','方':'かた','中':'ちゅう','予定':'よてい','思う':'おもう','言う':'いう','始める':'はじめる','終わる':'おわる','続ける':'つづける','出す':'だす','尊敬語':'そんけいご','謙譲語':'けんじょうご','構わない':'かまわない','目':'め'};
+  const patternReading=s=>Object.entries(readings).reduce((a,[b,k])=>a.split(b).join(k),s);
   const value=x=>mode==='vocab'?x.reading:mode==='grammar'?x.note:x.zh;
-  const prompt=x=>mode==='vocab'?x.zh:mode==='grammar'?x.pattern+'　'+x.ja:x.ja;
+  const prompt=x=>mode==='vocab'?x.zh:mode==='grammar'?x.pattern+'　'+A.Furigana.reading(x):A.Furigana.reading(x);
   function ask(){
     const r=run,x=r.items[r.i],choices=new Set([value(x)]);
     r.lock=false;
@@ -118,8 +120,8 @@
     frame(`<div class="t-status"><b>第 ${r.i+1} / ${r.items.length} 题</b><span>已答对 ${r.ok.length}</span></div>
       <div class="t-bar"><i style="width:${100*r.i/r.items.length}%"></i></div>
       <section class="t-panel t-question"><small>${mode==='vocab'?'选择对应的日语读音':mode==='grammar'?'这个句型在例句中起什么作用？':'选出最贴切的中文意思'}</small>
-      <h2>${mode==='vocab'?e(x.zh):'<span lang="ja">'+(mode==='grammar'?e(x.pattern)+'<br>':'')+ruby(x)+'</span>'}</h2>
-      ${mode==='vocab'?'':sound(x)+'<small>'+source(x)+'</small>'}
+      <h2>${mode==='vocab'?e(x.zh):'<span lang="ja">'+(mode==='grammar'?e(patternReading(x.pattern))+'<br>':'')+e(A.Furigana.reading(x))+'</span>'}</h2>
+      ${mode==='vocab'?'':sound(x)+(x.author?'<small>'+source(x)+'</small>':'')}
       <div class="t-choices">${opts.map((o,i)=>button('answer','<i>'+(i+1)+'</i>'+e(o),i,'t-choice')).join('')}</div>
       <div id="lib-feedback" aria-live="polite"></div></section>`);
   }

@@ -30,7 +30,7 @@ for(const level of tracks.slice(2)){
   for(let i=0;i<words.length;i+=6){
     const cards=words.slice(i,i+6).map(word),n=list.length,total=Math.ceil(words.length/6);
     for(const g of lines.slice(Math.floor(n*lines.length/total),Math.floor((n+1)*lines.length/total)))
-      cards.push({key:'lib::s:g:'+g.id,j:g.ja,z:g.zh,note:g.pattern+' · '+g.note});
+      cards.push({key:'lib::s:g:'+g.id,j:g.ja,sound:A.Furigana.reading(g),z:g.zh,note:g.pattern+' · '+g.note});
     list.push({title:cards.slice(0,3).map(c=>c.j).join(' · '),cards});
   }
   courses.push(list);
@@ -51,7 +51,14 @@ function valid(q){
     (r.pick===null||num(r.pick,r.opts.length-1))&&num(r.bonus,30)&&num(r.total,40)&&num(r.current,pools[q.t].length-1);
 }
 const btn=(a,label,v='',cls='',off=false)=>'<button data-q="'+a+'" data-i="'+v+'" class="'+cls+'" '+(off?'disabled':'')+'>'+label+'</button>';
-const face=(c,back)=>back?c.z:c.j, target=(c,back)=>face(c,!back);
+const hasKanji=s=>/[一-鿿々]/.test(s);
+const target=(c,back)=>back?c.j:c.z;
+const reading=c=>c.r||c.sound||c.j;
+function face(c,back){
+  if(!back)return reading(c);
+  return hasKanji(c.j)?reading(c):c.z;
+}
+const clue=(c,back)=>back?(hasKanji(c.j)?'按读音选日语写法':'选对应的日语'):c.kana?'选罗马音':'选中文意思';
 function prepare(q){
   const r=q.run,p=pools[q.t],c=p[r.current=r.queue[0]],back=!!r.wave;
   r.pick=null;
@@ -59,6 +66,8 @@ function prepare(q){
   const near=courses[q.t][r.n].cards;
   for(const d of [...shuffle(near.slice()),...shuffle(p.slice(0,p.indexOf(near[near.length-1])+1)),...p]){
     if(q.t<2&&!c.kana&&p.indexOf(d)>p.indexOf(near[near.length-1]))continue;
+    if(back&&(hasKanji(c.j)!==hasKanji(d.j)||reading(c)===reading(d)))continue;
+    if(!back&&reading(c)===reading(d))continue;
     if(!!d.kana!==!!c.kana||!!d.note!==!!c.note||d.j===c.j||d.z.split(' / ')[0]===c.z.split(' / ')[0]||d.r&&d.r===c.r)continue;
     options.add(target(d,back));if(options.size>=(q.t<2&&(r.n<3||!c.kana)?3:4))break;
   }
@@ -138,12 +147,17 @@ function play(q){
   const picked=r.pick!==null,ans=target(c,r.wave),ok=r.opts[r.pick]===ans;
   const next=!r.hp?'恢复体力 · 重试本关':!done?'下一回合 →':!r.wave?'挑战赤羽王 →':r.n+1<list.length?'前往下一关 →':'返回航线';
   const msg=!r.hp?'体力耗尽 · 错题已记录':done&&r.wave?'通关 '+marks(stars(r))+(r.bonus?'　+30 XP':''):done?'击败守卫！':ok?'命中！'+(r.chain%3===0?'获得护盾':'连击 ×'+r.chain):'再记一次 · 本场会重考';
-  return title+scene(t,r.n,r)+'<section class="qbox qcard"><small>'+(r.wave?'选对应的日语':c.kana?'选罗马音':'选中文意思')+'　·　三连击抵挡一次失误</small>'+
-    '<h2>'+e(face(c,r.wave))+(!r.wave||picked?btn('say','♪',r.current):'')+'</h2><div class="qopts">'+r.opts.map((v,i)=>btn('answer',e(v),i,picked?v===ans?'right':r.pick===i?'wrong':'':'',picked)).join('')+'</div>'+
-    (picked?'<div class="qresult" role="status"><b>'+msg+'</b><p>'+e([c.j,c.kanji!==c.j&&c.kanji,c.r!==c.j&&c.r,c.z,c.note].filter(Boolean).join(' · '))+'</p>'+btn('next',next,'','qgo')+'</div>':'')+'</section>';
+  return title+scene(t,r.n,r)+'<section class="qbox qcard"><small>'+clue(c,r.wave)+'　·　三连击抵挡一次失误</small>'+
+    '<h2>'+e(face(c,r.wave))+(!r.wave||hasKanji(c.j)||picked?btn('say','♪',r.current):'')+'</h2><div class="qopts">'+r.opts.map((v,i)=>btn('answer',e(v),i,picked?v===ans?'right':r.pick===i?'wrong':'':'',picked)).join('')+'</div>'+
+    (picked?'<div class="qresult" role="status"><b>'+msg+'</b><p>'+e([c.j,c.kanji!==c.j&&c.kanji,reading(c)!==c.j&&reading(c),c.z,c.note].filter(Boolean).join(' · '))+'</p>'+btn('next',next,'','qgo')+'</div>':'')+'</section>';
 }
 function show(){
   const q=state();
+  // 旧存档可能混有假名和汉字选项。只刷新未作答且会泄题的选项。
+  if(q.run?.wave&&q.run.pick===null){
+    const c=pools[q.t][q.run.current];
+    if(q.run.opts.some(o=>hasKanji(o)!==hasKanji(c.j))){prepare(q);A.saveNow();}
+  }
   A.$('#view').innerHTML='<div class="trip narrow quest">'+(q.run?play(q):map(q))+'</div>';
   window.scrollTo(0,0);
 }

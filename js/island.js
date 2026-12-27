@@ -3,7 +3,7 @@
 'use strict';
 const A=APP,{esc:e,shuffle,ICON:I}=A,Q=A.Quest;
 const names=['假名接星','记忆翻牌','读音拼词'];
-const notes=['接住星星里的假名，选出罗马音。','翻开卡片，找出日语和中文配对。','根据单词和中文，把读音拼完整。'];
+const notes=['接住星星里的假名，选出罗马音。','把日语汉字和假名读音配成一对，配对后揭晓中文。','根据单词和中文，把读音拼完整。'];
 const themes=['star','pair','build'];
 const config=()=>A.S.trip.arcade||={plays:[0,0,0],best:[0,0,0],paid:['','',''],missed:[[],[],[]]};
 const valid=x=>x===undefined||!!x&&['plays','best','paid','missed'].every(k=>Array.isArray(x[k])&&x[k].length===3&&x[k].every(v=>
@@ -55,8 +55,8 @@ function pick(g){
   const sorted=shuffle(pool).sort((a,b)=>rank(a)-rank(b));
   const seen=new Set(),list=[];
   for(const c of sorted){
-    if(seen.has(c.j)||seen.has(c.z))continue;
-    list.push(c);seen.add(c.j);seen.add(c.z);
+    if(seen.has(c.j)||seen.has(c.z)||g.id===1&&seen.has(c.r))continue;
+    list.push(c);seen.add(c.j);seen.add(c.z);if(g.id===1)seen.add(c.r);
     if(list.length===[10,6,5][g.id])break;
   }
   if(!g.id){
@@ -71,7 +71,7 @@ function start(){
   Object.assign(g,{started:true,end:false,idx:0,wrong:0,miss:new Set(),found:[],shown:[],feedback:'',paused:false});
   g.list=pick(g);
   if(g.id===1){
-    g.deck=shuffle(g.list.flatMap((c,k)=>[{k,text:c.j},{k,text:c.z}]));
+    g.deck=shuffle(g.list.flatMap((c,k)=>[{k,text:c.j},{k,text:c.r}]));
     pairs();
   }else round();
 }

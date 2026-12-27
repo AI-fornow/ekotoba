@@ -171,7 +171,7 @@ try {
       let n=0;
       while($('.t-choice')&&n<30){
         const q=$('.t-question h2').textContent;
-        const right=x?x.lines.find(l=>l.ja===q).zh:APP.WORDS.find(w=>w.zh===q).kana;
+        const right=x?x.lines.find(l=>APP.Furigana.reading(l)===q).zh:APP.WORDS.find(w=>w.zh===q).kana;
         const choices=[...document.querySelectorAll('.t-choice')];
         const i=choices.findIndex(c=>c.lastChild.textContent===right);
         need(i!==-1,'选项不唯一 '+q+' '+right);

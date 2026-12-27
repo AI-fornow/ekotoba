@@ -28,6 +28,14 @@ const shops=[
  ['次の船は何時に出ますか。','问下一班开船时间','问票价','问到达时间','出る 在这里指发船。'],
  ['風が強いので、今日は欠航です。','大风停航','提前出发','晚点一小时','欠航（けっこう）表示取消航班或船班。']]]
 ];
+const spoken=[
+ ['しょくパンをにまいください。','あたためなくてもいいです。','パンはべつべつのふくろにいれてください。'],
+ ['しろいはなをさんぼんおねがいします。','ははにあげるはなをさがしています。','あしたのあさまでにとどけてください。'],
+ ['つめたいおちゃをください。','さとうをいれないでください。','あめがやむまで、ここでまちます。'],
+ ['にほんごのじしょはどこですか。','このほんをとりよせてもらえますか。','このざっしはもううりきれました。'],
+ ['いっぱくふつかでおねがいします。','うみがみえるへやがいいです。','にもつをあずかっていただけませんか。'],
+ ['しままでのきっぷをいちまいください。','つぎのふねはなんじにでますか。','かぜがつよいので、きょうはけっこうです。']
+];
 const prices=[10,30,65],fmt=n=>String(n).padStart(2,'0');
 const get=()=>A.S.trip.town||={levels:[1,0,0,0,0,0],paid:{},stamps:[],spent:0};
 function valid(t){
@@ -86,7 +94,7 @@ function paint(){
  <div class="tm-head"><div><h1>潮见町</h1><small>繁荣度 ${stars()} / 18　·　${stars()===18?'灯火满街':stars()>=10?'繁华商街':stars()>=5?'海边集市':'初晴小港'}</small></div>${money()}</div>
  ${landscape()}
  <section class="t-panel tm-shop"><h2>${name}　<small lang="ja">${ja}</small><small>${l?'★'.repeat(l):'空地'}</small></h2>
- ${orderBox?`<div class="tm-q"><b lang="ja">${q[0]}</b>${btn('speak',i,I.sound,'icon-btn','aria-label="朗读"')}</div>
+ ${orderBox?`<div class="tm-q"><b lang="ja">${view==='ask'?spoken[i][order]:q[0]}</b>${btn('speak',i,I.sound,'icon-btn','aria-label="朗读"')}</div>
  ${view==='ask'?choices.map(j=>btn('answer',j,q[j],'btn wide')).join(''):'<p>'+q[1]+'　·　'+q[4]+'</p>'+btn('close',i,'回到店铺','btn primary')}`:
  `<p>${l?paid?'今天的订单已完成，可以继续练习。':'听懂顾客的请求，完成今天的订单可得 4 金币。':'开店后，每天会有新的日语订单。'}</p>
  <div class="tm-actions">${l?btn('order',i,paid?'重练订单':'接单 +4','btn primary'):''}

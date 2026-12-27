@@ -18,7 +18,10 @@ if not ks.exists():
 with tempfile.TemporaryDirectory(dir=keys.parent) as temp:
  os.chdir(temp)
  for name in ('classes','res/drawable','assets'):Path(name).mkdir(parents=True)
- shutil.copy(p.parent/'assets/icons/icon-192.png','res/drawable/icon.png')
+ Path('res/drawable-nodpi').mkdir()
+ for layer in ['fox','sky']:
+  shutil.copy(p.parent/('assets/icons/'+layer+'.png'),'res/drawable-nodpi/'+layer+'.png')
+ Path('res/drawable/icon.xml').write_text('<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@drawable/sky"/><foreground android:drawable="@drawable/fox"/></adaptive-icon>',encoding='utf8')
  shutil.copy(p.parent/'dist/ekotoba-standalone.html','assets/index.html')
  run(bt/'aapt2.exe','compile','--dir','res','-o','res.zip')
  run(bt/'aapt2.exe','link','-I',jar,'--manifest',p/'AndroidManifest.xml','-A','assets','-o','unsigned.apk','res.zip')

@@ -190,7 +190,7 @@ try {
       if(!available.length)break;
       let pair;
       for(const a of available)for(const b of available){
-        if(JP_LIBRARY.vocab.some(c=>c.word===seen.get(a)&&c.zh===seen.get(b)))pair=[a,b];
+        if(JP_LIBRARY.vocab.some(c=>c.word===seen.get(a)&&c.reading===seen.get(b)))pair=[a,b];
       }
       for(const j of pair||available.sort((a,b)=>Number(seen.has(a))-Number(seen.has(b))).slice(0,2)){
         press('flip',j);seen.set(j,cards()[j].textContent);

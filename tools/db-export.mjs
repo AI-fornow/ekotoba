@@ -300,7 +300,7 @@ written.push('index.html');
 const swFile = path.join(ROOT, 'sw.js');
 let sw = fs.readFileSync(swFile, 'utf8');
 const shell = [
-  './', 'index.html', 'manifest.webmanifest', 'css/app.css', 'css/trip.css', 'css/library.css', 'css/town.css', 'css/quest.css', 'js/island.js', 'css/island.css', 'js/theme.js', 'css/theme.css', 'js/quest.js', 'js/town.js', 'data/library.js', 'js/library.js', 'js/furigana.js', 'js/trip.js',
+  './', 'index.html', 'manifest.webmanifest', 'css/app.css', 'css/trip.css', 'css/library.css', 'css/town.css', 'css/quest.css', 'js/island.js', 'css/island.css', 'js/theme.js', 'css/theme.css', 'js/daily.js', 'css/daily.css', 'js/quest.js', 'js/town.js', 'data/library.js', 'js/library.js', 'js/furigana.js', 'js/trip.js',
   'js/core.js', 'js/game.js', 'js/grammar.js', 'js/scene.js', 'js/reading.js',
   'js/manage.js', 'js/main.js',
   ...dataList, 'data/custom.js',

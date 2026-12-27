@@ -79,5 +79,9 @@
     }).join('');
   }
 
-  APP.Furigana = { render: renderFurigana, html: furiganaHtml };
+  function reading(x){
+    if(x.furigana)return renderFurigana(x.ja,x.furigana).map(s=>s.k||s.t).join('');
+    return (x.ruby||x.ja).replace(/\{[^{}|]+\|([^{}|]+)\}/g,(_,kana)=>kana);
+  }
+  APP.Furigana = { reading, render: renderFurigana, html: furiganaHtml };
 })();

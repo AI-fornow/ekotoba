@@ -219,7 +219,7 @@
     paint(top(r.name,r.x?'reading':r.t?'station':'trip',r.t?.station.num)+`
       <div class="t-status"><b>第 ${r.i+1} / ${size} 题</b><span>连对 ${r.combo}　·　+${xp()-r.start} XP</span></div>${bar(r.i,size)}
       <section class="t-panel t-question"><small>${r.x?'这句话是什么意思？':'选出对应的日语读音'}</small>
-        ${r.x?'<h2 lang="ja">'+e(w.ja)+'</h2>':pic(w)+'<h2>'+e(w.zh)+'</h2>'}
+        ${r.x?'<h2 lang="ja">'+e(A.Furigana.reading(w))+'</h2>':pic(w)+'<h2>'+e(w.zh)+'</h2>'}
         <div class="t-choices">${choices.map((v,i)=>btn('<i>'+(i+1)+'</i>'+e(v),'pick',i,'t-choice')).join('')}</div>
         <div id="t-fb" aria-live="polite"></div>
       </section>`,'narrow');

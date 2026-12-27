@@ -168,7 +168,7 @@ try {
       while($('.t-question')&&n<=6){
         const prompt=$('.t-question h2').cloneNode(true);
         prompt.querySelectorAll('rt').forEach(t=>t.remove());
-        const answers=items.filter(x=>kind==='vocab'?x.zh===prompt.textContent:prompt.textContent.endsWith(x.ja)).map(x=>kind==='vocab'?x.reading:kind==='grammar'?x.note:x.zh);
+        const answers=items.filter(x=>kind==='vocab'?x.zh===prompt.textContent:prompt.textContent.endsWith(APP.Furigana.reading(x))).map(x=>kind==='vocab'?x.reading:kind==='grammar'?x.note:x.zh);
         let buttons=[...document.querySelectorAll('.t-choice')];
         need(buttons.length===4,'choices '+buttons.length);
         const valid=buttons.filter(b=>answers.includes(b.lastChild.textContent));

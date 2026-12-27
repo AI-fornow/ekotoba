@@ -25,6 +25,7 @@ html = html.replace(/<link rel="stylesheet" href="([^"]+)">/g, (m, href) => {
   return '<style>\n' + css + '\n</style>';
 });
 
+html = html.replaceAll('assets/icons/icon-192.png',()=> 'data:image/png;base64,'+fs.readFileSync(path.join(ROOT,'assets/icons/icon-192.png')).toString('base64'));
 /* 2) 图标内联（iOS 加到主屏幕时用它当图标） */
 html = html.replace(/<link rel="apple-touch-icon" href="([^"]+)">/g, (m, href) => {
   const buf = fs.readFileSync(path.join(ROOT, href));
