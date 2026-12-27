@@ -204,7 +204,7 @@
       '<div class="modal-head"><b>设置</b>' +
       '<button class="icon-btn sm" data-close="1">' + ICON.close + '</button></div>' +
       '<div class="form">' +
-        '<div class="set-list">' +
+        EkoTheme.panel() + '<div class="set-list">' +
           sw('kana', '显示假名（ふりがな）') +
           sw('romaji', '显示罗马音') +
           sw('zh', '显示中文释义') +
@@ -331,6 +331,7 @@
     const root = $('#modal-root');
     root.addEventListener('change', (e) => {
       const t = e.target;
+      if (t.name === 'appearance') { EkoTheme.choose(t.value); return; }
       if (t.dataset.set) { A.setSetting(t.dataset.set, t.checked); return; }
       if (t.id === 'set-pair') { A.setSetting('pairCount', +t.value); return; }
       if (t.id === 'set-hard') { A.setSetting('hard', t.value === '1'); return; }

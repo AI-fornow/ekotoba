@@ -523,7 +523,7 @@ try {
   // 重新加载一次，让页面被 SW 接管
   await send('Page.reload', { ignoreCache: false });
   await waitFor('document.body.classList.contains("ready")', '重载后首页');
-  const cached = await evaluate(`caches.open('ekotoba-v7-island').then(c => c.keys()).then(k => k.length)`);
+  const cached = await evaluate(`caches.open('ekotoba-v8-night').then(c => c.keys()).then(k => k.length)`);
   note(`缓存里的文件数 ${cached}`);
   if (cached < 40) problems.push('缓存文件太少：' + cached);
 

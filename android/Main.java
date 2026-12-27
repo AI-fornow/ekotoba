@@ -19,7 +19,28 @@ public class Main extends Activity {
  private String outgoing;
  private static final String HOME="https://shiomi.invalid/index.html";
  private void note(String msg){Toast.makeText(this,msg,Toast.LENGTH_SHORT).show();}
+ private FrameLayout box;
+ private boolean isNight(){
+  return (getResources().getConfiguration().uiMode & android.content.res.Configuration.UI_MODE_NIGHT_MASK)==android.content.res.Configuration.UI_MODE_NIGHT_YES;
+ }
+ private void setBars(boolean night){
+  int color=night?0xff121f31:0xffffffff;
+  box.setBackgroundColor(color);web.setBackgroundColor(night?0xff0b1423:0xfff6f7f2);
+  getWindow().setStatusBarColor(color);getWindow().setNavigationBarColor(color);
+  View decor=getWindow().getDecorView();
+  int flags=View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR|View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+  decor.setSystemUiVisibility((decor.getSystemUiVisibility() & ~flags)|(night?0:flags));
+ }
+ @Override public void onConfigurationChanged(android.content.res.Configuration c){
+  super.onConfigurationChanged(c);
+  if(web!=null)web.evaluateJavascript("window.EkoTheme && EkoTheme.apply()",null);
+ }
  public class Local {
+  @JavascriptInterface public boolean night(){return isNight();}
+  @JavascriptInterface public void bars(boolean night){runOnUiThread(()->{
+   getPreferences(MODE_PRIVATE).edit().putBoolean("dark",night).apply();
+   setBars(night);
+  });}
   @JavascriptInterface public boolean ready(){return ja;}
   @JavascriptInterface public void say(String s){runOnUiThread(()->{
     if(ja&&speech!=null)speech.speak(s,TextToSpeech.QUEUE_FLUSH,null,"jp");
@@ -34,7 +55,7 @@ public class Main extends Activity {
  }
  @Override public void onCreate(Bundle b){
   super.onCreate(b);
-  FrameLayout box=new FrameLayout(this);web=new WebView(this);box.addView(web);setContentView(box);
+  box=new FrameLayout(this);web=new WebView(this);box.addView(web);setContentView(box);setBars(getPreferences(MODE_PRIVATE).getBoolean("dark",isNight()));
   if(android.os.Build.VERSION.SDK_INT>=35)box.setOnApplyWindowInsetsListener((v,w)->{
     android.graphics.Insets i=w.getInsets(WindowInsets.Type.systemBars()|WindowInsets.Type.displayCutout()|WindowInsets.Type.ime());
     v.setPadding(i.left,i.top,i.right,i.bottom);return WindowInsets.CONSUMED;

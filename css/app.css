@@ -26,8 +26,7 @@
           "Noto Sans JP", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
+:root[data-theme=dark] {
     --bg: #14161b;
     --surface: #1d2027;
     --surface-2: #242831;
@@ -45,7 +44,6 @@
     --warn: #e0b04a;
     --warn-soft: #39301f;
     --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 28px rgba(0, 0, 0, .35);
-  }
 }
 
 * { box-sizing: border-box; }

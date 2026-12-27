@@ -1,6 +1,6 @@
 # えことば · 日语小旅行
 
-[安卓 APK](https://github.com/AI-fornow/ekotoba/releases/download/v7/ekotoba-v7.apk) · [离线 HTML](https://github.com/AI-fornow/ekotoba/releases/download/v7/ekotoba-standalone.html) · [发布说明](https://github.com/AI-fornow/ekotoba/releases/tag/v7)
+[安卓 APK](https://github.com/AI-fornow/ekotoba/releases/download/v8/ekotoba-v8.apk) · [离线 HTML](https://github.com/AI-fornow/ekotoba/releases/download/v8/ekotoba-standalone.html) · [发布说明](https://github.com/AI-fornow/ekotoba/releases/tag/v8)
 
 双击 `dist/ekotoba-standalone.html` 就能离线使用。从首页的「出发探险」进入星渡群岛，在「学习」选择分级、图词与自由练习，在「游乐场」进入小游戏和小镇。
 
@@ -10,13 +10,21 @@
 
 原创代码采用 [MIT](LICENSE)。230 张 [OpenMoji 插画](assets/img/CREDITS.md) 适用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)，在单文件版的设置页也能看到署名。
 
+## v8 · 月夜模式
+
+在右上角「设置 → 外观」选择跟随系统、浅色或深色。默认跟随系统，选择会保存在当前设备上。切换时保留当前题目和战斗进度。深色主题配有月夜场景、深蓝卡片和薄荷绿高亮。
+
+安卓用户可以先在「成长」导出备份，再下载 ekotoba-v8.apk 覆盖安装。网页版请下载 ekotoba-standalone.html。
+
+外观设置见 js/theme.js 和 css/theme.css，运行 node tools/test-theme.mjs 检查。
+
 ## v7 · 游乐场
 
 首页聚焦探险和今日任务，手机底部设首页、学习、游乐场、成长四个入口。图词、分级、阅读、语法、场景和词库管理集中在学习中心，潮见町从游乐场进入。
 
 新增假名接星、记忆翻牌和读音拼词，都能离线玩。每种游戏每天首次达到 60 分可得 10 XP，成绩和失误随学习进度备份，独立于正式复习排程。成长页新增四条探险路线的通关数与总星数。
 
-安卓请先在「成长」导出备份，再用 ekotoba-v7.apk 覆盖安装。网页版请下载 ekotoba-standalone.html。
+安卓请先在「成长」导出备份，再用 ekotoba-v8.apk 覆盖安装。网页版请下载 ekotoba-standalone.html。
 
 玩法参考 [Kotoba Quest](https://github.com/DarrenJvanR/kotoba-quest) 和 [Kiiboodo](https://github.com/paniszcze/kiiboodo)。小游戏独立实现，题目来自本项目的假名课程和分级词库。相关入口为 js/island.js、css/island.css、tools/test-island.mjs。单局中途退出会结束本局，探险对战仍可续玩。
 
@@ -28,7 +36,7 @@
 
 从「游乐场」的小镇入口进入海边街区。面包房开局营业，另外五处可选址开店，每家最多三级。每 5 XP 折算一枚金币，保留原经验和等级。三档建设价格为 10、30、65 枚。每家店有三条轮换订单，按设备当地日期切换，每天每店首次完成额外奖励 4 枚。答错会显示提示，可以重试。重置学习进度会同时重置小镇。
 
-安卓 8.0 及以上可以安装 ekotoba-v7.apk。内置网页，无需联网。朗读需要系统日语语音。旧网页用「成长 → 导出进度」保存 JSON，传到手机后打开应用用「成长 → 导入进度」恢复。导入替换当前进度，已有进度请先备份。自定义图片和自定义词库需单独管理。不要在未备份时卸载。
+安卓 8.0 及以上可以安装 ekotoba-v8.apk。内置网页，无需联网。朗读需要系统日语语音。旧网页用「成长 → 导出进度」保存 JSON，传到手机后打开应用用「成长 → 导入进度」恢复。导入替换当前进度，已有进度请先备份。自定义图片和自定义词库需单独管理。不要在未备份时卸载。
 
 开发入口为 js/town.js、css/town.css、tools/test-town.mjs。Android 原生外壳在 android/，使用本地 WebView、系统文件选择器和系统语音。构建前在项目根目录运行 node tools/build-single.mjs，再用 python android/build.py 输出路径.apk 私有签名目录。构建脚本使用 Windows 的 Android SDK 36.0.0 构建工具、android-37.0 平台和 JDK 23。首次构建会生成本地签名，覆盖安装需要沿用同一个签名目录。请勿把私钥和密码打包分发。
 
