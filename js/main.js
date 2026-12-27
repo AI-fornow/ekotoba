@@ -233,15 +233,24 @@
 
   /* ---------- 路由 ---------- */
   A.go = function (r) {
-    if (r !== 'quest' && r !== 'town' && r !== 'library' && r !== 'trip' && r !== 'growth' && r !== 'home' && r !== 'grammar' && r !== 'reading' && r !== 'scene' && r !== 'manage') r = 'home';
+    if (!['study','arcade','rail'].includes(r) && r !== 'quest' && r !== 'town' && r !== 'library' && r !== 'trip' && r !== 'growth' && r !== 'home' && r !== 'grammar' && r !== 'reading' && r !== 'scene' && r !== 'manage') r = 'home';
+    A.Island.stop();
     A.Game.stop();
     A.Reading.stopPlay();
     A.Trip.stop();
     A.Library.stop();
     window.scrollTo(0,0);
     route = r;
-    $$('#nav button').forEach((b) => b.classList.toggle('on', b.dataset.nav === r));
+    const section=['trip','quest'].includes(r)?'trip':['town','arcade'].includes(r)?'arcade':r==='growth'?'growth':'study';
+    $$('#nav button').forEach(b=>{
+      const on=b.dataset.nav===section;
+      b.classList.toggle('on',on);
+      if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+    });
     if (r === 'home') renderHome();
+    else if (r === 'study') A.Trip.study();
+    else if (r === 'rail') A.Trip.rail();
+    else if (r === 'arcade') A.Island.lobby();
     else if (r === 'quest') A.Quest.show();
     else if (r === 'town') A.Town.show();
     else if (r === 'library') A.Library.show();
@@ -255,6 +264,7 @@
 
   /* ---------- 事件 ---------- */
   function bind() {
+    $$('#nav button').forEach((b,i)=>b.insertAdjacentHTML('afterbegin',[ICON.target,ICON.book,ICON.grid,ICON.spark][i]));
     $('#nav').addEventListener('click', (e) => {
       const b = e.target.closest('[data-nav]');
       if (b) A.go(b.dataset.nav);

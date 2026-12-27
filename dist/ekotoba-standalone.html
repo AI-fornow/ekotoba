@@ -1101,6 +1101,120 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outli
 
 
 </style>
+<style>
+.tabs button,.is-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.tabs button svg{font-size:19px}
+.is-btn{border:0;background:none;color:var(--ink);font:inherit;cursor:pointer;font-weight:650;min-height:42px;border-radius:14px}
+.is-btn:enabled:hover{color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.is-btn:disabled{cursor:default}
+.is-summary,.is-main,.is-tiles,.is-record,.is-switch,.is-opts,.is-board{display:grid;gap:16px;min-width:0}
+.is-summary{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:14px}
+.is-summary b{color:var(--accent)}
+.is-main{grid-template-columns:minmax(0,2fr) minmax(288px,1fr)}
+.is-home .qbanner{grid-template-columns:1.4fr minmax(228px,1fr);min-width:0}
+.is-home .qbanner h2{font-size:22px;line-height:1.45;margin:12px 0 6px}
+.is-path{font-size:13px;color:#cce5f4;margin:0 0 18px}
+.is-home .qbanner .qscene{min-height:0}
+.is-home .qbanner .qhero,.is-home .qbanner .qfoe{width:25%}
+.is-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+.is-teaser h2{margin-bottom:8px}
+.is-btn.is-link{color:var(--accent);padding:4px 7px;font-size:14px}
+.is-tile{background:var(--surface);border:1px solid var(--line);border-radius:19px;display:grid;grid-template-columns:auto 1fr;column-gap:18px;row-gap:3px;text-align:left;padding:20px}
+.is-tile>b{align-self:end;font-size:17px}
+.is-tile small{align-self:start}
+.is-art{width:84px;height:74px;grid-row:span 2;position:relative;border-radius:18px;display:inline-grid;place-items:center;overflow:hidden;font-style:normal;isolation:isolate}
+.is-art:before,.is-art:after{content:'✦';position:absolute;top:4px;left:8px;color:#fff8cf;font-size:17px;z-index:-1}
+.is-art:after{left:auto;top:auto;right:6px;bottom:6px;font-size:12px}
+.is-art b{font-size:22px;display:grid;place-items:center;width:34px;height:39px;line-height:1;background:#fff6d8;color:#174756;border-radius:7px;transform:rotate(-12deg);box-shadow:0 4px #26486665}
+.is-art.star{background:linear-gradient(140deg,#293f83,#7776cb)}
+.star b{background:#ffda75;border-radius:50%;width:40px;height:40px;color:#6f432a;box-shadow:0 3px #df884e,0 0 0 5px #fff2}
+.is-art.pair{background:linear-gradient(140deg,#167c79,#76caba)}
+.is-art.pair b,.is-art.build b{position:absolute;left:18%;top:18%}
+.is-art.pair b+b,.is-art.build b+b{left:auto;right:15%;top:29%;transform:rotate(12deg);color:#763f27;background:#ffc57f}
+.is-art.build{background:linear-gradient(140deg,#b55240,#fc9b68)}
+.is-art.build b{width:32px;height:32px;top:33%;left:10%;transform:rotate(5deg)}
+.is-art.build b+b{right:10%;top:21%;background:#ffe079;transform:rotate(-6deg)}
+.is-record{grid-template-columns:repeat(4,1fr);margin:14px 0 4px;text-align:center}
+.is-record span{background:var(--surface-2);border-radius:14px;padding:12px 0;color:var(--muted);font-size:13px}
+.is-record b{display:block;margin-top:5px;color:var(--accent);font-size:16px}
+.is-line{display:flex;align-items:center;justify-content:space-between;width:100%;padding:15px 2px;border-bottom:1px solid var(--line);gap:10px}
+.is-line span{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);text-align:right}
+.is-line b{flex-shrink:0}
+.island .t-panel>small{margin-top:13px}
+.island .is-tiles{gap:10px}
+.island .is-tile{display:flex;flex-direction:column;padding:16px 0;gap:7px}
+.island .is-tiles .is-tile>*{align-self:center}
+.is-intro{text-align:center}
+.is-intro h2{justify-content:center;margin-top:12px;font-size:26px}
+.is-switch,.is-opts{grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
+.is-switch button,.is-opts button,.is-letters button,.is-board button{background:var(--surface);border:1px solid var(--line-2);padding:12px;box-shadow:0 3px var(--line)}
+.is-switch .chosen,.is-board .matched,.is-opts .matched{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+.is-primary,.is-primary:enabled:hover{width:100%;padding:14px;background:#08786c;color:white;border-radius:14px;box-shadow:0 3px #07564e}
+.is-sky{height:clamp(188px,32vh,330px);border-radius:24px;position:relative;overflow:hidden;color:#fff;background:radial-gradient(ellipse at 50% 150%,#ffa78b 6%,transparent 58%),linear-gradient(160deg,#15264e,#404991 60%,#9b7bc1)}
+.is-sky:before{content:'';position:absolute;inset:0;background-image:radial-gradient(#fff9 1px,transparent 1.8px),radial-gradient(#fff6 1px,transparent 1.3px);background-size:49px 53px,73px 43px;background-position:8px 9px,26px 32px}
+.is-skybar{display:flex;justify-content:space-between;align-items:center;position:relative;padding:8px 14px;font-size:14px;height:50px}
+.is-pause{background:#ffffff1f;color:white;min-width:58px;font-size:14px}
+.is-star{display:grid;place-items:center;position:absolute;top:45%;left:50%;transform:translate(-50%,-50%);width:84px;height:84px;background:#ffe296;border-radius:50%;box-shadow:0 0 0 7px #ffe29636,0 0 24px #ffe296a8;color:#392551;font-size:33px}
+.is-star.falling{animation:catchlight var(--speed) linear forwards}
+@keyframes catchlight{from{top:53px}to{top:calc(100% - 50px)}}
+.is-opts{margin:0;gap:14px}
+.is-opts button{font-size:21px;min-height:56px}
+.is-tip{text-align:center;font-weight:700;color:var(--accent);padding:6px}
+.is-board{grid-template-columns:repeat(3,1fr);gap:10px}
+.is-board button{font-size:17px;padding:5px;min-height:clamp(64px,13vh,102px);overflow-wrap:anywhere}
+.is-board .covered{color:#ffe0a2;background:linear-gradient(145deg,#285577,#162c51);font-size:28px;border:4px double #638ca2;box-shadow:0 3px #18304a}
+.is-board .covered:enabled:hover{color:#fbd563}
+.is-slots,.is-letters{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:24px auto}
+.is-slots b,.is-letters button{font-size:clamp(20px,6vw,26px);padding:0;width:clamp(32px,10vw,58px);line-height:2}
+.is-slots b{border-bottom:3px solid var(--accent);color:var(--accent)}
+.is-letters button:disabled{opacity:.28}
+.is-finish .is-primary{margin-top:16px}
+@media(max-width:970px){.is-tile{padding:15px;gap:10px}.is-home .qbanner{grid-template-columns:1fr 1fr}.is-home .qbanner>div:last-child{padding:15px}.is-main{grid-template-columns:minmax(0,1fr) 265px}}
+@media(max-width:800px){
+  .topbar{position:relative;backdrop-filter:none;flex-wrap:nowrap;justify-content:space-between;padding-top:calc(9px + env(safe-area-inset-top))}
+  .tabs{position:fixed;bottom:0;left:0;right:0;margin:0;z-index:35;display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);padding:6px 9px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--line);border-radius:0;box-shadow:0 -6px 24px #132e4408}
+  .tabs button{flex-direction:column;font-size:12px;gap:3px;min-height:51px}
+  .tabs button svg{font-size:21px}
+  .view{padding-bottom:calc(94px + env(safe-area-inset-bottom))}
+  .toast{bottom:calc(80px + env(safe-area-inset-bottom))}
+  .is-main{grid-template-columns:1fr;gap:12px}
+  .is-home .qbanner{grid-template-columns:1.2fr 1fr}
+  .is-home .qbanner .qscene{aspect-ratio:auto}
+  .is-home .qbanner h2{font-size:19px;margin:6px 0}
+  .is-path{margin-bottom:12px}
+  .is-home.trip{gap:12px}
+  .is-summary{font-size:13px;gap:4px}
+  .is-tiles,.is-record{gap:8px}
+  .is-tiles .is-tile{display:flex;flex-direction:column;gap:6px;padding:12px 1px;text-align:center}
+  .is-tiles .is-tile>*{align-self:center}
+  .is-tile>b,.is-record b{font-size:14px}
+  .is-tile small{font-size:12px}
+  .is-tile .is-art{width:72px;height:61px;border-radius:14px}
+  .is-art.build b{left:6%}.is-art.build b+b{right:6%}
+  .is-teaser h2{margin:0 0 4px}
+}
+@media(max-width:540px){
+  .is-home .qbanner{grid-template-columns:1fr}
+  .is-home .qbanner .qscene{aspect-ratio:2.65}
+  .is-home .qbanner .qhero,.is-home .qbanner .qfoe{width:21%}
+  .is-home .qbanner>div:last-child{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:8px;padding:13px 15px 16px}
+  .is-home .qbanner small{font-size:11px}
+  .is-home .qbanner h2{font-size:16px;margin:5px 0}
+  .is-home .qbanner .qgo{grid-column:2;grid-row:1/4;padding:13px 11px;font-size:14px}
+  .is-path{font-size:12px;margin:0}
+  .is-home .t-daily{padding:12px 9px}
+  .is-home .t-task{min-height:0}
+  .is-home .t-task i{width:32px;height:32px;font-size:18px}
+  .is-line span{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.is-star.falling{animation:none}.is-sky.running:after{animation:countdown var(--timer) linear forwards;content:'';position:absolute;bottom:0;left:0;height:5px;background:#ffe296;width:100%}}
+
+.qscene:before{content:'';position:absolute;background:#fff3bb;left:53%;top:39%;width:17%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%)}
+@keyframes countdown{to{width:0}}
+@media(max-width:800px){.is-tiles .is-tile>b,.is-tiles .is-tile small{align-self:center}}
+
+
+</style>
 </head>
 <body>
 
@@ -1118,15 +1232,10 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outli
     </div>
   </div>
 
-  <nav class="tabs" id="nav">
-    <button data-nav="trip" class="on">旅程</button>
-    <button data-nav="quest">探险</button>
-    <button data-nav="library">分级</button>
-    <button data-nav="home">练习</button>
-    <button data-nav="grammar">语法</button>
-    <button data-nav="reading">阅读</button>
-    <button data-nav="scene">场景</button>
-    <button data-nav="manage">词库</button>
+  <nav class="tabs" id="nav" aria-label="主导航">
+    <button data-nav="trip" class="on">首页</button>
+    <button data-nav="study">学习</button>
+    <button data-nav="arcade">游乐场</button>
     <button data-nav="growth">成长</button>
   </nav>
 
@@ -7071,9 +7180,9 @@ window.JP_CUSTOM = window.JP_CUSTOM || { decks: [], overrides: {} };
   const level = () => 1 + Math.floor(xp()/100);
   const earned = (n) => { state().xp += n; daily().xp += n; };
   const tasks = () => [
-    ['答对 5 道不同的题',daily().keys.length,5,'go','target'],
-    ['完成一关词汇挑战',daily().rounds,1,'go','spark'],
-    ['完成一篇阅读挑战',daily().stories,1,'story','book']
+    ['答对 5 道不同题',daily().keys.length,5,'quest','target'],
+    ['图词闯关 1 次',daily().rounds,1,'go','spark'],
+    ['阅读挑战 1 次',daily().stories,1,'story','book']
   ];
   const streak = () => {
     const d = new Date(); let count = 0;
@@ -7178,33 +7287,41 @@ window.JP_CUSTOM = window.JP_CUSTOM || { decks: [], overrides: {} };
       ${stat(st.n,'今日答题')}${stat(st.n?Math.round(100*st.ok/st.n)+'%':'—','今日正确率')}${stat(mastered()+'<em> / '+A.WORDS.length+'</em>','图词掌握')}${stat(streak()+'<em> 天</em>','连续学习')}
       ${btn('成长记录'+I.next,'growth','','t-link profile-link')}</div>`;
   }
-  function home() {
-    const {parts,all,next,done}=route(), t=next||all[0], p=t?.station;
-    const todo=tasks(), pool=reviewPool(), n=todo.filter(([,v,max])=>v>=max).length;
-    paint(A.Quest.banner()+profile()+`<div class="t-grid"><section class="t-scenery">${landscape()}
-      <div class="t-copy"><div class="t-over">${I.spark} ${!next&&t?'全线通关':p?'第 '+fmt(p.num+1)+' 站　/　'+fmt(parts.length):'自由学习'}</div>
-      <h1>${e(p?.title||'日语小旅行')}</h1>
-      <p>${p?'第 '+(t.i+1)+' 关 · '+t.items.length+' 个单词 · 约 2 分钟':'添加带中文释义的词，开启旅程'}</p>
-      ${btn((!t?'管理词库':!next?'再走一遍':done?'继续闯关':'开始闯关')+I.next,t?'go':'manage','','t-cta')}</div>
-      </section><section class="t-panel t-daily"><h2>今日任务 <small>${n} / 3 完成</small></h2>
-      ${todo.map(([label,v,max,act,icon])=>btn(`<i>${v>=max?I.check:I[icon]}</i><span>${label}<small>${Math.min(v,max)} / ${max}　·　+10 XP</small></span>${I.next}`,act,'','t-task '+(v>=max?'done':''))).join('')}
-      </section></div>
-      ${A.Town.shortcut()}
-      ${A.Library.banner()}
+  function home(){
+    const todo=tasks(),n=todo.filter(([,v,max])=>v>=max).length;
+    const day=A.todayStats();
+    paint('<div class="is-summary"><b>Lv.'+level()+'　'+names[Math.min(5,Math.floor((level()-1)/3))]+'</b><span>今日答对 '+day.ok+' 题 · 连续 '+streak()+' 天</span></div>'+
+      '<div class="is-main">'+A.Quest.banner()+'<section class="t-panel t-daily"><h2>今日任务 <small>'+n+' / 3 完成</small></h2>'+
+      todo.map(([label,v,max,act,icon])=>btn('<i>'+(v>=max?I.check:I[icon])+'</i><span>'+label+'<small>'+Math.min(v,max)+' / '+max+'　·　+10 XP</small></span>'+I.next,act,'','t-task '+(v>=max?'done':''))).join('')+'</section></div>'+A.Island.teaser(),'is-home');
+  }
+  function study(){
+    const {done,all}=route(),pool=reviewPool();
+    const item=(act,icon,label,note)=>btn(I[icon]+'<span><b>'+label+'</b><small>'+note+'</small></span>'+I.next,act,'','t-panel t-quick');
+    paint('<h2>学习中心</h2>'+A.Library.banner()+'<div class="t-pair">'+
+      item('rail','target','图词闯关','已通过 '+done+' / '+all.length+' 关')+
+      item(pool.length?'review':'home','refresh','错词与到期复习',pool.length?pool.length+' 个图词待复习':'暂无待复习图词 · 去练习')+
+      item('home','cards','自由练习','选词包、看图、配对')+
+      item('grammar','pencil','语法练习','句型拆解与测验')+
+      item('reading','book','阅读挑战','短文和对话 · 逐句理解')+
+      item('scene','image','场景探索','看图找词')+
+      item('manage','grid','词库管理','词包、自定义图片与导入')+'</div>');
+  }
+  function rail(){
+    const {parts,all,next,done}=route(),t=next||all[0],p=t?.station;
+    paint(top('图词闯关','study')+`<section class="t-scenery">${landscape()}
+      <div class="t-copy"><h1>${e(p?.title||'日语小旅行')}</h1><p>${p?'第 '+(t.i+1)+' 关 · '+t.items.length+' 个单词':'添加带中文释义的词，开启旅程'}</p>
+      ${btn((!t?'管理词库':!next?'再走一遍':done?'继续闯关':'开始闯关')+I.next,t?'go':'manage','','t-cta')}</div></section>
       <section class="t-panel t-map"><h2>旅行路线 <small>${done} / ${all.length} 关已通过</small></h2>
       <div class="t-stations">${parts.map(q=>{
-        const open=!next||q.num<=p.num, current=q===p&&next, complete=q.done===q.sets.length;
-        return btn(`<span class="t-disc">${pic({img:q.d.icon||q.d.words[0]?.img})}<i>${complete?I.check:fmt(q.num+1)}</i></span>
-          <b>${e(q.title)}</b><small>${current?'当前站 · ':''}${open?q.done+' / '+q.sets.length+' 关':'待解锁'}</small>`,'station',q.num,'t-station '+(current?'current':complete?'complete':open?'':'later'));
-      }).join('')}</div></section>
-      <div class="t-pair">${btn(I.refresh+'<span><b>错词与到期复习</b><small>'+(pool.length?pool.length+' 个词待巩固':'暂无到期词，去自由练习')+'</small></span>'+I.next,pool.length?'review':'home','','t-panel t-quick')}
-      ${btn(I.book+'<span><b>阅读挑战</b><small>短文和对话 · 逐句检验理解</small></span>'+I.next,'reading','','t-panel t-quick')}</div>`);
+        const open=!next||q.num<=p.num,current=q===p&&next,complete=q.done===q.sets.length;
+        return btn('<span class="t-disc">'+pic({img:q.d.icon||q.d.words[0]?.img})+'<i>'+(complete?I.check:fmt(q.num+1))+'</i></span><b>'+e(q.title)+'</b><small>'+(current?'当前站 · ':'')+(open?q.done+' / '+q.sets.length+' 关':'待解锁')+'</small>','station',q.num,'t-station '+(current?'current':complete?'complete':open?'':'later'));
+      }).join('')}</div></section>`);
   }
   function station(index){
     const {parts,next}=route(), p=parts[index];
     if(!p)return home();
     const locked=next&&p.num>next.station.num;
-    paint(top('第 '+fmt(p.num+1)+' 站')+`<section class="t-panel"><div class="t-title">${pic({img:p.d.icon})}<div><h1>${e(p.title)}</h1><small>${e(p.d.kana)} · ${p.done} / ${p.sets.length} 关</small></div></div>
+    paint(top('第 '+fmt(p.num+1)+' 站','rail')+`<section class="t-panel"><div class="t-title">${pic({img:p.d.icon})}<div><h1>${e(p.title)}</h1><small>${e(p.d.kana)} · ${p.done} / ${p.sets.length} 关</small></div></div>
       <p>${locked?'通过前面的关卡后解锁本站。也可以从「练习」自由选词包。':'每关答对至少 75% 即可过关。通过后可随时复测。'}</p>
       ${p.sets.map(t=>{
         const b=state().best[t.id], open=t.pass||next?.id===t.id;
@@ -7336,7 +7453,7 @@ window.JP_CUSTOM = window.JP_CUSTOM || { decks: [], overrides: {} };
     const lines=Object.values(s.lines), all=badges(), fixed=A.WORDS.filter(w=>s.fixes[w.key]&&s.last[w.key]);
     const stages=[0,0,0,0]; A.WORDS.forEach(w=>stages[A.level(w)>=5?3:A.isMastered(w)?2:A.prog(w)?1:0]++);
     const history=route().all.filter(t=>s.best[t.id]).sort((a,b)=>s.best[b.id].date.localeCompare(s.best[a.id].date));
-    paint(profile()+`<div class="t-pair"><section class="t-panel"><h2>近 7 天答对题数 <small>含复习题</small></h2>
+    paint(profile()+A.Island.report()+`<div class="t-pair"><section class="t-panel"><h2>近 7 天答对题数 <small>含复习题</small></h2>
       <div class="t-chart">${ds.map((k,i)=>{const day=A.S.stats.days[k];return `<div class="${i===6?'today':''}"><b>${day?.ok||0}</b><i style="height:${Math.max(3,84*(day?.ok||0)/high)}px"></i><small>${i===6?'今天':k.slice(5).replace('-','/')}</small></div>`;}).join('')}</div>
       <p>启程时掌握 ${s.base} 词，目前 ${mastered()} 词（${change>0?'+':''}${change}）。</p>${retention()}</section>
       <section class="t-panel"><h2>我的进步 <small>累计 ${xp()} XP</small></h2>
@@ -7359,7 +7476,7 @@ window.JP_CUSTOM = window.JP_CUSTOM || { decks: [], overrides: {} };
   }
 
   function backupPanel(){
-    return `<section class="t-backup"><b>学习存档</b><p>备份小镇、答题、已读、关卡与成就。自定义词库和图片请在「词库」单独管理。</p>
+    return `<section class="t-backup"><b>学习存档</b><p>备份探险、游乐场、小镇、答题、已读、关卡与成就。自定义词库和图片请在「词库」单独管理。</p>
       ${btn(I.download+'导出进度','export','','btn sm')} ${btn(I.upload+'导入进度','import','','btn sm')}</section>`;
   }
   function backup(){
@@ -7379,7 +7496,7 @@ window.JP_CUSTOM = window.JP_CUSTOM || { decks: [], overrides: {} };
     const {progress,read,stats,trip:t}=obj;
     if(obj.format!=='ekotoba-trip-1'||!valid(progress,p=>map(p)&&['n','ok','bad','lvl','last','due'].every(k=>num(p[k]))&&p.lvl<=5)||
       !valid(read,num)||!map(stats)||!num(stats.total)||!num(stats.correct)||!valid(stats.days,(d,k)=>date(k)&&num(d.n)&&num(d.ok))||
-      !map(t)||!A.Quest.valid(t.quest)||!A.Town.valid(t.town)||!valid(t.memory,m=>date(m.day)&&bool(m.last)&&bool(m.checked)&&bool(m.kept))||!num(t.xp)||!num(t.base)||!valid(t.last,bool)||!valid(t.lines,bool)||!valid(t.fixes,date)||!valid(t.badges,date)||
+      !map(t)||!A.Island.valid(t.arcade)||!A.Quest.valid(t.quest)||!A.Town.valid(t.town)||!valid(t.memory,m=>date(m.day)&&bool(m.last)&&bool(m.checked)&&bool(m.kept))||!num(t.xp)||!num(t.base)||!valid(t.last,bool)||!valid(t.lines,bool)||!valid(t.fixes,date)||!valid(t.badges,date)||
       !valid(t.days,(d,k)=>date(k)&&strList(d.keys)&&num(d.rounds)&&num(d.stories)&&bool(d.active)&&num(d.xp)&&num(d.end))||
       !valid(t.best,b=>num(b.last)&&num(b.high)&&num(b.tries)&&bool(b.pass)&&strList(b.missed)&&date(b.date))) throw Error();
     if(!window.confirm('用备份中的 '+stats.total+' 次答题、'+t.xp+' XP 覆盖当前学习进度？词库和设置会保留。'))return;
@@ -7402,7 +7519,7 @@ window.JP_CUSTOM = window.JP_CUSTOM || { decks: [], overrides: {} };
       const b=event.target.closest('[data-trip]');
       if(!b||b.disabled)return;
       const act=b.dataset.trip, v=b.dataset.v, r=run;
-      if(['home','trip','growth','reading','manage'].includes(act))return A.go(act);
+      if(['home','trip','growth','reading','manage','study','rail','scene','grammar','arcade','quest'].includes(act))return A.go(act);
       if(act==='export')return A.downloadText('ekotoba-'+todayKey()+'.json',backup());
       if(act==='import')return chooseFile();
       if(act==='station'){run=null;return station(+v);}
@@ -7440,7 +7557,7 @@ window.JP_CUSTOM = window.JP_CUSTOM || { decks: [], overrides: {} };
     });
     window.addEventListener('pagehide',A.saveNow);
   }
-  A.Trip={reward:earned,home,growth,init,settle,remember,answer,read,mark,readCount,readButton,receipt,xp,backupPanel,stop(){run=null;}};
+  A.Trip={activity(){daily().active=true;},reward:earned,study,rail,home,growth,init,settle,remember,answer,read,mark,readCount,readButton,receipt,xp,backupPanel,stop(){run=null;}};
 
   // 原创车窗风景，所有图形随离线版内联。
   function landscape(){
@@ -7940,7 +8057,7 @@ function scene(t,n,r){
     trees+='<path transform="translate('+x+' 126) scale('+(x%4+3)/5+')" d="M-3 0v-17h-13l9-14h-6l9-14h-5L0-62l10 17H5l9 14H8l9 14H3V0" fill="#18405d"/>';
   }
   return '<div class="qscene land'+t+hit+'"><svg class="qsky" viewBox="0 0 380 165" preserveAspectRatio="none" aria-hidden="true">'+
-  '<circle cx="203" cy="64" r="33" fill="#fff3bb"/><path fill="#ffeed9" opacity=".75" d="M10 56h38v-6h21v-5h37v6h17v5h19v4H10zM235 45h19v-6h44v-6h20v6h29v9H235z"/>'+
+  '<path fill="#ffeed9" opacity=".75" d="M10 56h38v-6h21v-5h37v6h17v5h19v4H10zM235 45h19v-6h44v-6h20v6h29v9H235z"/>'+
   '<path fill="#6f87ac" d="M0 98l69-34 50 31 45-19 22 9 56-31 67 35 71-21v90H0"/><path fill="#fce8cc" d="M213 70l29-16 32 17-22-5-6 5-9-6z"/>'+
   '<path fill="#386686" d="M0 73l78 20 90 20 76-17 52-18 84-16v83H0"/><path fill="#7dc9ce" d="M0 113h380v52H0"/><path stroke="#ffe6b7" stroke-width="2" d="M179 115h44m-31 6h35m-54 5h35m-19 8h25m-35 10h34"/>'+trees+
   '<path stroke="#152d48" stroke-width="35" d="M0 148h141l15 18m224-18H243l-17 18"/><path stroke="#55c7a3" stroke-width="7" d="M0 130h148m232 0H236"/><path stroke="#a8eb9a" stroke-width="3" d="M0 126h148m232 0H236"/></svg>'+
@@ -7949,7 +8066,7 @@ function scene(t,n,r){
 }
 function banner(){
   const q=state(),n=q.run?.n??stage(q);
-  return '<section class="qbanner">'+scene(q.t,n)+'<div><small>星渡群岛　/　探险对战</small><h2>'+e(courses[q.t][n].title)+'</h2>'+btn('map',q.run?'继续探险 →':'出发探险 →','','qgo')+'</div></section>';
+  return '<section class="qbanner">'+scene(q.t,n)+'<div><small>星渡群岛　/　探险对战</small><h2>'+e(courses[q.t][n].title)+'</h2><div class="is-path">已通过 '+q.stars[q.t].length+' / '+courses[q.t].length+' 关　 ·　★ '+q.stars[q.t].reduce((a,b)=>a+b,0)+'</div>'+btn('map',q.run?'继续探险 →':'出发探险 →','','qgo')+'</div></section>';
 }
 function map(q){
   const t=q.t,n=stage(q),list=courses[t],a=q.stars[t],cleared=a.length===list.length;
@@ -8000,7 +8117,223 @@ document.addEventListener('click',ev=>{
   }
   A.saveNow();show();
 });
-A.Quest={show,banner,valid};
+A.Quest={show,banner,valid,tracks,courses,stage,state};
+})();
+
+</script>
+<script>
+/* ---- js/island.js ---- */
+/* 游乐场。游戏表现与复习排程分开，只在结算时记入旅程。 */
+(function(){
+'use strict';
+const A=APP,{esc:e,shuffle,ICON:I}=A,Q=A.Quest;
+const names=['假名接星','记忆翻牌','读音拼词'];
+const notes=['接住星星里的假名，选出罗马音。','翻开卡片，找出日语和中文配对。','根据单词和中文，把读音拼完整。'];
+const themes=['star','pair','build'];
+const config=()=>A.S.trip.arcade||={plays:[0,0,0],best:[0,0,0],paid:['','',''],missed:[[],[],[]]};
+const valid=x=>x===undefined||!!x&&['plays','best','paid','missed'].every(k=>Array.isArray(x[k])&&x[k].length===3&&x[k].every(v=>
+  k==='missed'?Array.isArray(v)&&v.length<=20&&v.every(s=>typeof s==='string'&&s.length<=80):
+  k==='paid'?typeof v==='string'&&v.length<=10:Number.isSafeInteger(v)&&v>=0&&(k!=='best'||v<=100)));
+const action=(a,body,v='',cls='',off=false)=>'<button class="is-btn '+cls+'" data-is="'+a+'" data-v="'+v+'" '+(off?'disabled':'')+'>'+body+'</button>';
+const art=i=>'<i aria-hidden="true" class="is-art '+themes[i]+'">'+['<b>あ</b>','<b>月</b><b>月</b>','<b>ね</b><b>こ</b>'][i]+'</i>';
+function tiles(){
+  const s=config();
+  return '<div class="is-tiles">'+names.map((n,i)=>action('open',art(i)+'<b>'+n+'</b><small>'+(s.plays[i]?'最佳 '+s.best[i]+' 分':['10 题','6 对','5 词'][i])+'</small>',i,'is-tile')).join('')+'</div>';
+}
+function teaser(){return '<section class="is-teaser"><h2>来玩一局'+action('lobby','游乐场 '+I.next,'','is-link')+'</h2>'+tiles()+'</section>';}
+function report(){
+  const s=config(),q=Q.state(),total=q.stars.flat().reduce((a,b)=>a+b,0);
+  return '<section class="t-panel"><h2>探险足迹<small>★ '+total+'　·　通关 '+q.stars.flat().length+' / 270</small></h2><div class="is-record">'+
+    Q.tracks.map((name,i)=>'<span>'+name+'<b>'+q.stars[i].length+' / '+Q.courses[i].length+'</b></span>').join('')+'</div>'+
+    action('lobby','游乐场 · '+s.plays.reduce((a,b)=>a+b,0)+' 局　'+I.next,'','is-link')+'</section>';
+}
+let game=null,timer=0;
+function stop(){clearTimeout(timer);game=null;}
+function draw(html){A.$('#view').innerHTML='<div class="trip narrow island">'+html+'</div>';}
+function lobby(){
+  stop();const s=config();
+  draw('<h2>游乐场<small>今日奖励 '+s.paid.filter(d=>d===A.todayKey()).length+' / 3</small></h2>'+tiles()+
+    '<section class="t-panel"><h2>我的纪录<small>每项每天首次达到 60 分 +10 XP</small></h2>'+
+    names.map((n,i)=>action('open','<b>'+n+'</b><span>'+s.plays[i]+' 局　'+(s.plays[i]?'最高 '+s.best[i]+' 分':'未挑战')+' '+I.next+'</span>',i,'is-line')).join('')+
+    '<small>优先复练本模式上次失误的内容。游戏成绩不改变正式复习时间。</small></section>'+A.Town.shortcut());
+}
+const heading=()=>'<div class="qrow">'+action('lobby',I.back+' 游乐场','','is-link')+'<b>'+names[game.id]+'</b><small>'+(game.started&&!game.end?'第 '+(game.id===1?game.found.length:Math.min(game.idx+1,game.list.length))+' / '+game.list.length+(game.id===1?' 对':' 题'):'')+'</small></div>';
+function open(id){
+  stop();game={id,level:id===0?Math.min(Q.state().t,1):Math.max(2,Q.state().t),timed:true};
+  setup();
+}
+function setup(){
+  const g=game,i=g.id,s=config(),base=i?2:0;
+  draw(heading()+'<section class="t-panel is-intro">'+art(i)+'<h2>'+names[i]+'</h2><p>'+notes[i]+'</p>'+
+    '<div class="is-switch">'+Q.tracks.slice(base,base+2).map((n,k)=>action('level',n,k+base,g.level===k+base?'chosen':'')).join('')+'</div>'+
+    (i===0?'<div class="is-switch">'+['不限时','限时接星'].map((n,k)=>action('time',n,k,g.timed===!!k?'chosen':'')).join('')+'</div>':'')+
+    '<p>'+(i===0?'随探险进度增加假名。每局 10 题，限时模式从 8 秒逐步加速。':i===1?'6 组配对，每次配错扣 5 分。':'每局 5 个词，点错会提示正确顺序，再拼一次。')+'</p>'+
+    action('play','开始挑战 '+I.play,'','is-primary')+'<p>'+(s.paid[i]===A.todayKey()?'今日奖励已领取':'今天首次达到 60 分可得 10 XP')+'</p></section>');
+  window.scrollTo(0,0);
+}
+function pick(g){
+  const s=config(),q=Q.state(),track=Q.courses[g.level];
+  const pool=track.slice(0,g.id===0?q.stars[g.level].length+1:track.length).flatMap(l=>l.cards)
+    .filter(c=>g.id===0?c.kana:!!c.r&&c.j!==c.r&&c.j.length<=5&&c.z.length<=11&&
+      (g.id===1||(/^[ぁ-んー]{2,6}$/.test(c.r)&&new Set(c.r).size>=2&&!/[ぁ-ん]/.test(c.j))));
+  const rank=c=>s.missed[g.id].includes(c.key)?0:A.S.trip.last[c.key]===false?1:A.S.progress[c.key]?2:3;
+  const sorted=shuffle(pool).sort((a,b)=>rank(a)-rank(b));
+  const seen=new Set(),list=[];
+  for(const c of sorted){
+    if(seen.has(c.j)||seen.has(c.z))continue;
+    list.push(c);seen.add(c.j);seen.add(c.z);
+    if(list.length===[10,6,5][g.id])break;
+  }
+  if(!g.id){
+    g.pool=list.slice();
+    while(list.length<10)list.push(...shuffle(g.pool).slice(0,10-list.length));
+  }
+  return list;
+}
+function start(){
+  window.scrollTo(0,0);
+  const g=game;
+  Object.assign(g,{started:true,end:false,idx:0,wrong:0,miss:new Set(),found:[],shown:[],feedback:'',paused:false});
+  g.list=pick(g);
+  if(g.id===1){
+    g.deck=shuffle(g.list.flatMap((c,k)=>[{k,text:c.j},{k,text:c.z}]));
+    pairs();
+  }else round();
+}
+function finish(){
+  clearTimeout(timer);
+  const g=game,s=config(),i=g.id,d=A.todayKey();
+  if(g.end)return;
+  g.end=true;
+  const score=Math.max(0,100-g.wrong*[10,5,20][i]),record=score>s.best[i],bonus=score>=60&&s.paid[i]!==d;
+  A.Trip.activity();s.plays[i]++;s.best[i]=Math.max(score,s.best[i]);
+  const cards=g.list.filter(c=>g.miss.has(c.key));
+  s.missed[i]=[...new Set([...g.miss,...s.missed[i].filter(k=>!g.list.some(c=>c.key===k))])].slice(0,20);
+  if(bonus){s.paid[i]=d;A.Trip.reward(10);}
+  A.saveNow();
+  draw(heading()+'<section class="t-panel is-intro is-finish">'+art(i)+'<h2>'+score+' 分</h2><p>'+
+    (record?'新纪录！':'最佳 '+s.best[i]+' 分')+(bonus?'　+10 XP':'')+'　·　共 '+s.plays[i]+' 局</p>'+
+    (cards.length?'<b>下局优先复练</b>'+[...new Set(cards)].map(c=>'<div class="is-line"><b>'+e(c.j)+'</b><span>'+e([c.r,c.z].filter(Boolean).join(' · '))+'</span></div>').join(''):'<p>全程零失误！</p>')+
+    action('play','再来一局','','is-primary')+action('lobby','返回游乐场','','is-link')+'</section>');
+  window.scrollTo(0,0);
+}
+function pairs(){
+  const g=game;
+  draw(heading()+'<div class="qrow"><b>翻牌 '+g.moves+' 次</b><small>配错 '+g.wrong+' 次</small></div>'+
+    '<div class="is-board">'+g.deck.map(({k,text},j)=>{
+      const yes=g.found.includes(k),up=g.shown.includes(j);
+      return action('flip',yes||up?e(text):'✦',j,yes?'matched':up?'turned':'covered',yes||up||g.shown.length===2);
+    }).join('')+'</div><div class="is-tip" role="status">'+(g.feedback||'翻开一张卡，找它的另一半')+'</div>');
+}
+function flip(j){
+  const g=game,k=g.deck[j].k;
+  if(g.shown.includes(j)||g.shown.length===2||g.found.includes(k))return;
+  g.shown.push(j);g.moves++;g.feedback='';
+  if(g.shown.length===2){
+    const first=g.deck[g.shown[0]].k;
+    if(first===k){
+      g.found.push(k);g.shown=[];
+      const c=g.list[k];g.feedback=e(c.j+' · '+c.r+' · '+c.z);
+      if(g.found.length===6)timer=setTimeout(finish,720);
+    }else{
+      g.wrong++;g.miss.add(g.list[first].key);g.miss.add(g.list[k].key);
+      g.feedback='再试试，记住这两个位置';
+      timer=setTimeout(()=>{g.shown=[];g.feedback='';pairs();},950);
+    }
+  }
+  pairs();
+}
+function round(){
+  const g=game;
+  if(g.idx===g.list.length)return finish();
+  g.card=g.list[g.idx];g.feedback='';g.chosen=[];g.failed=false;
+  if(!g.id){
+    const c=g.card,opts=new Map([[c.z.split(' ')[0],c.z]]);
+    for(const x of shuffle(g.pool)){
+      const key=x.z.split(' ')[0];
+      if(!opts.has(key))opts.set(key,x.z);
+      if(opts.size===4)break;
+    }
+    g.opts=shuffle([...opts.values()]);g.ms=8000-g.idx*400;
+    rain();
+  }else{
+    const a=[...g.card.r];g.opts=shuffle(a);
+    while(g.opts.join('')===g.card.r)g.opts.push(g.opts.shift());
+    spell();
+  }
+}
+function rain(){
+  const g=game,c=g.card;
+  clearTimeout(timer);
+  draw(heading()+'<section class="is-sky"><div class="is-skybar">命中 '+(g.idx-g.wrong+(g.feedback?1:0))+' 次'+
+    (g.timed&&!g.feedback?action('pause',g.paused?'继续':'暂停','','is-pause'):'')+'</div>'+
+    (g.paused?'<b class="is-star">暂停</b>':'<b class="is-star" style="--speed:'+g.ms+'ms">'+e(c.j)+'</b>')+'</section>'+
+    '<div class="is-opts">'+g.opts.map((v,i)=>action('catch',e(v),i,g.feedback&&v===c.z?'matched':'',g.paused||!!g.feedback)).join('')+'</div>'+feedback());
+  if(!g.paused&&!g.feedback&&g.timed){
+    g.deadline=performance.now()+g.ms;
+    A.$('.is-star').classList.add('falling');
+    A.$('.is-sky').style.setProperty('--timer',g.ms+'ms');
+    A.$('.is-sky').classList.add('running');
+    timer=setTimeout(()=>catchStar(-1),g.ms);
+  }
+}
+function catchStar(i){
+  const g=game,c=g.card;
+  if(g.feedback||g.paused)return;
+  const ok=g.opts[i]===c.z;
+  if(!ok){g.wrong++;g.miss.add(c.key);}
+  g.feedback=(ok?'接住了！':i<0?'星星落下了':'再记一次')+'　'+e(c.j+'  ·  '+c.z);
+  rain();
+}
+function pause(){
+  const g=game;
+  if(g.id||g.end||!g.started||!g.timed||g.feedback)return;
+  if(!g.paused)g.ms=Math.max(250,g.deadline-performance.now());
+  g.paused=!g.paused;rain();
+}
+function feedback(){
+  const g=game;
+  return g.feedback?'<div class="is-tip" role="status">'+g.feedback+'</div>'+action('next',g.idx===g.list.length-1?'查看成绩':'下一题 →','','is-primary'):'';
+}
+function spell(){
+  const g=game,c=g.card;
+  draw(heading()+'<section class="t-panel is-intro"><h2>'+e(c.j)+'</h2><p>'+e(c.z)+'</p>'+
+    '<div class="is-slots">'+g.opts.map((_,i)=>'<b>'+e(g.opts[g.chosen[i]]||'　')+'</b>').join('')+'</div>'+
+    '<div class="is-letters">'+g.opts.map((v,i)=>action('letter',e(v),i,'',!!g.feedback||g.chosen.includes(i))).join('')+'</div>'+
+    (g.feedback?feedback():action('undo','撤回一格','','is-link',!g.chosen.length))+'</section>');
+}
+function letter(i){
+  const g=game,c=g.card;
+  if(g.chosen.includes(i)||g.feedback)return;
+  g.chosen.push(i);
+  if(g.chosen.length===g.opts.length){
+    const ok=g.chosen.map(k=>g.opts[k]).join('')===c.r;
+    if(!ok&&!g.failed){g.failed=true;g.wrong++;g.miss.add(c.key);}
+    g.feedback=(ok?'拼对了！':'正确读音')+'　'+e(c.r);g.retry=!ok;
+  }
+  spell();
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&game&&!game.paused)pause();});
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('[data-is]');if(!b||b.disabled)return;
+  const i=Number(b.dataset.v),g=game;
+  switch(b.dataset.is){
+    case 'lobby':return A.go('arcade');
+    case 'open':if(!A.$('.island'))A.go('arcade');return open(i);
+    case 'level':g.level=i;return setup();
+    case 'time':g.timed=!!i;return setup();
+    case 'play':g.moves=0;g.retry=false;return start();
+    case 'flip':return flip(i);
+    case 'catch':return catchStar(i);
+    case 'pause':return pause();
+    case 'letter':return letter(i);
+    case 'undo':g.chosen.pop();return spell();
+    case 'next':
+      if(g.retry){g.chosen=[];g.retry=false;g.feedback='';return spell();}
+      g.idx++;return round();
+  }
+});
+A.Island={stop,lobby,valid,teaser,report};
 })();
 
 </script>
@@ -8241,15 +8574,24 @@ A.Quest={show,banner,valid};
 
   /* ---------- 路由 ---------- */
   A.go = function (r) {
-    if (r !== 'quest' && r !== 'town' && r !== 'library' && r !== 'trip' && r !== 'growth' && r !== 'home' && r !== 'grammar' && r !== 'reading' && r !== 'scene' && r !== 'manage') r = 'home';
+    if (!['study','arcade','rail'].includes(r) && r !== 'quest' && r !== 'town' && r !== 'library' && r !== 'trip' && r !== 'growth' && r !== 'home' && r !== 'grammar' && r !== 'reading' && r !== 'scene' && r !== 'manage') r = 'home';
+    A.Island.stop();
     A.Game.stop();
     A.Reading.stopPlay();
     A.Trip.stop();
     A.Library.stop();
     window.scrollTo(0,0);
     route = r;
-    $$('#nav button').forEach((b) => b.classList.toggle('on', b.dataset.nav === r));
+    const section=['trip','quest'].includes(r)?'trip':['town','arcade'].includes(r)?'arcade':r==='growth'?'growth':'study';
+    $$('#nav button').forEach(b=>{
+      const on=b.dataset.nav===section;
+      b.classList.toggle('on',on);
+      if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+    });
     if (r === 'home') renderHome();
+    else if (r === 'study') A.Trip.study();
+    else if (r === 'rail') A.Trip.rail();
+    else if (r === 'arcade') A.Island.lobby();
     else if (r === 'quest') A.Quest.show();
     else if (r === 'town') A.Town.show();
     else if (r === 'library') A.Library.show();
@@ -8263,6 +8605,7 @@ A.Quest={show,banner,valid};
 
   /* ---------- 事件 ---------- */
   function bind() {
+    $$('#nav button').forEach((b,i)=>b.insertAdjacentHTML('afterbegin',[ICON.target,ICON.book,ICON.grid,ICON.spark][i]));
     $('#nav').addEventListener('click', (e) => {
       const b = e.target.closest('[data-nav]');
       if (b) A.go(b.dataset.nav);

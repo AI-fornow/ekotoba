@@ -150,7 +150,7 @@ try {
   const screen=async(width,height=844)=>send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<=600});
   await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-color-scheme',value:'light'}]});
   await send('Page.navigate',{url:pathToFileURL(path.join(ROOT,'dist','ekotoba-standalone.html')).href});
-  await waitFor("!!document.querySelector('.t-station')",'旅程');
+  await waitFor("!!document.querySelector('.is-home')",'旅程');
   const test=async fn=>console.log(await evaluate('('+fn.toString()+')()'));
   await screen(375);await sleep(350);await shot('quest-home');
   await test(()=>{

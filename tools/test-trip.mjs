@@ -150,7 +150,7 @@ try {
   const screen=async(width,height=844)=>send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<=600});
   await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-color-scheme',value:'light'}]});
   await send('Page.navigate',{url:pathToFileURL(path.join(ROOT,'dist','ekotoba-standalone.html')).href});
-  await waitFor("!!document.querySelector('.t-station')",'旅程');
+  await waitFor("!!document.querySelector('.is-home')",'旅程');
   const test=async fn=>console.log(await evaluate('('+fn.toString()+')()'));
   await test(()=>{
     APP.S.settings.autoSpeak=false;
@@ -159,7 +159,7 @@ try {
     delete APP.S.trip;
     APP.saveNow();return '加载旧存档';
   });
-  await send('Page.reload');await sleep(400);await waitFor("!!document.querySelector('.t-station')",'旧版迁移');
+  await send('Page.reload');await sleep(400);await waitFor("!!document.querySelector('.is-home')",'旧版迁移');
   await shot('trip-desktop');
   await screen(390);await sleep(180);await shot('trip-mobile');
   await test(()=>{
@@ -230,7 +230,7 @@ try {
   await test(()=>{
     APP.go('trip');
     for(const m of Object.values(APP.S.trip.memory))m.day='2026-01-01';
-    act('station');act('part');play(1);
+    APP.go('rail');act('station');act('part');play(1);
     const kept=()=>Object.values(APP.S.trip.memory).filter(m=>m.kept).length;
     need(kept()===4,'隔天复测计数');act('retry');play();
     need(kept()===4,'同日重试改写结果');

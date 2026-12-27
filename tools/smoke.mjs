@@ -150,7 +150,7 @@ try {
   await send('Page.navigate', { url: `http://127.0.0.1:${PORT}/` });
   await waitFor('document.body.classList.contains("ready")', '首页就绪');
   await shot('00-trip');
-  await clickSel('[data-nav="home"]');
+  await clickSel('[data-nav="study"]');await clickSel('[data-trip="home"]');
   const stat = await evaluate(`({
     decks: APP.DECKS.length, words: APP.WORDS.length,
     imgs: APP.WORDS.filter(APP.hasImg).length,
@@ -523,7 +523,7 @@ try {
   // 重新加载一次，让页面被 SW 接管
   await send('Page.reload', { ignoreCache: false });
   await waitFor('document.body.classList.contains("ready")', '重载后首页');
-  const cached = await evaluate(`caches.open('ekotoba-v6-quest').then(c => c.keys()).then(k => k.length)`);
+  const cached = await evaluate(`caches.open('ekotoba-v7-island').then(c => c.keys()).then(k => k.length)`);
   note(`缓存里的文件数 ${cached}`);
   if (cached < 40) problems.push('缓存文件太少：' + cached);
 

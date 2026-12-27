@@ -150,13 +150,13 @@ try {
   const screen=async(width,height=844)=>send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<=600});
   await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-color-scheme',value:'light'}]});
   await send('Page.navigate',{url:pathToFileURL(path.join(ROOT,'dist','ekotoba-standalone.html')).href});
-  await waitFor("!!document.querySelector('.t-station')",'旅程');
+  await waitFor("!!document.querySelector('.is-home')",'旅程');
   const test=async fn=>console.log(await evaluate('('+fn.toString()+')()'));
   await screen(375);
   await test(()=>{
     const need=window.need=(v,s)=>{if(!v)throw Error(s)};
     window.t=(a,i)=>{let b=document.querySelector('[data-town="'+a+'"]'+(i==null?'':'[data-id="'+i+'"]'));need(b&&!b.disabled,a);b.click()};
-    t('enter');need(document.querySelectorAll('.tm-lot').length===6,'lots');
+    APP.go('arcade');t('enter');need(document.querySelectorAll('.tm-lot').length===6,'lots');
     need(document.documentElement.scrollWidth<=375,'overflow');
     t('order');t('answer',2);t('answer',1);
     let xp=APP.Trip.xp();t('close');t('order');t('answer',1);

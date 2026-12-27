@@ -74,7 +74,7 @@ public class Main extends Activity {
    out.write(txt.getBytes(StandardCharsets.UTF_8));note("已保存");
   }catch(Exception ex){note("保存失败，请重新选择位置");}}
  }
- @Override public void onBackPressed(){web.evaluateJavascript("(function(){if(document.querySelector('.modal')){APP.closeModal();return true}if(!document.querySelector('.t-scenery')){APP.go('trip');return true}return false})()",v->{if(!"true".equals(v))moveTaskToBack(true);});}
+ @Override public void onBackPressed(){web.evaluateJavascript("(function(){if(document.querySelector('.modal')){APP.closeModal();return true}if(!document.querySelector('.is-home')){APP.go('trip');return true}return false})()",v->{if(!"true".equals(v))moveTaskToBack(true);});}
  @Override protected void onPause(){if(speech!=null)speech.stop();super.onPause();}
  @Override protected void onDestroy(){if(speech!=null)speech.shutdown();web.destroy();super.onDestroy();}
 }

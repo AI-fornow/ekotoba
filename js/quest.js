@@ -111,7 +111,7 @@ function scene(t,n,r){
     trees+='<path transform="translate('+x+' 126) scale('+(x%4+3)/5+')" d="M-3 0v-17h-13l9-14h-6l9-14h-5L0-62l10 17H5l9 14H8l9 14H3V0" fill="#18405d"/>';
   }
   return '<div class="qscene land'+t+hit+'"><svg class="qsky" viewBox="0 0 380 165" preserveAspectRatio="none" aria-hidden="true">'+
-  '<circle cx="203" cy="64" r="33" fill="#fff3bb"/><path fill="#ffeed9" opacity=".75" d="M10 56h38v-6h21v-5h37v6h17v5h19v4H10zM235 45h19v-6h44v-6h20v6h29v9H235z"/>'+
+  '<path fill="#ffeed9" opacity=".75" d="M10 56h38v-6h21v-5h37v6h17v5h19v4H10zM235 45h19v-6h44v-6h20v6h29v9H235z"/>'+
   '<path fill="#6f87ac" d="M0 98l69-34 50 31 45-19 22 9 56-31 67 35 71-21v90H0"/><path fill="#fce8cc" d="M213 70l29-16 32 17-22-5-6 5-9-6z"/>'+
   '<path fill="#386686" d="M0 73l78 20 90 20 76-17 52-18 84-16v83H0"/><path fill="#7dc9ce" d="M0 113h380v52H0"/><path stroke="#ffe6b7" stroke-width="2" d="M179 115h44m-31 6h35m-54 5h35m-19 8h25m-35 10h34"/>'+trees+
   '<path stroke="#152d48" stroke-width="35" d="M0 148h141l15 18m224-18H243l-17 18"/><path stroke="#55c7a3" stroke-width="7" d="M0 130h148m232 0H236"/><path stroke="#a8eb9a" stroke-width="3" d="M0 126h148m232 0H236"/></svg>'+
@@ -120,7 +120,7 @@ function scene(t,n,r){
 }
 function banner(){
   const q=state(),n=q.run?.n??stage(q);
-  return '<section class="qbanner">'+scene(q.t,n)+'<div><small>星渡群岛　/　探险对战</small><h2>'+e(courses[q.t][n].title)+'</h2>'+btn('map',q.run?'继续探险 →':'出发探险 →','','qgo')+'</div></section>';
+  return '<section class="qbanner">'+scene(q.t,n)+'<div><small>星渡群岛　/　探险对战</small><h2>'+e(courses[q.t][n].title)+'</h2><div class="is-path">已通过 '+q.stars[q.t].length+' / '+courses[q.t].length+' 关　 ·　★ '+q.stars[q.t].reduce((a,b)=>a+b,0)+'</div>'+btn('map',q.run?'继续探险 →':'出发探险 →','','qgo')+'</div></section>';
 }
 function map(q){
   const t=q.t,n=stage(q),list=courses[t],a=q.stars[t],cleared=a.length===list.length;
@@ -171,5 +171,5 @@ document.addEventListener('click',ev=>{
   }
   A.saveNow();show();
 });
-A.Quest={show,banner,valid};
+A.Quest={show,banner,valid,tracks,courses,stage,state};
 })();

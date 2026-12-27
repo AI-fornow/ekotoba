@@ -22,9 +22,9 @@
   const level = () => 1 + Math.floor(xp()/100);
   const earned = (n) => { state().xp += n; daily().xp += n; };
   const tasks = () => [
-    ['答对 5 道不同的题',daily().keys.length,5,'go','target'],
-    ['完成一关词汇挑战',daily().rounds,1,'go','spark'],
-    ['完成一篇阅读挑战',daily().stories,1,'story','book']
+    ['答对 5 道不同题',daily().keys.length,5,'quest','target'],
+    ['图词闯关 1 次',daily().rounds,1,'go','spark'],
+    ['阅读挑战 1 次',daily().stories,1,'story','book']
   ];
   const streak = () => {
     const d = new Date(); let count = 0;
@@ -129,33 +129,41 @@
       ${stat(st.n,'今日答题')}${stat(st.n?Math.round(100*st.ok/st.n)+'%':'—','今日正确率')}${stat(mastered()+'<em> / '+A.WORDS.length+'</em>','图词掌握')}${stat(streak()+'<em> 天</em>','连续学习')}
       ${btn('成长记录'+I.next,'growth','','t-link profile-link')}</div>`;
   }
-  function home() {
-    const {parts,all,next,done}=route(), t=next||all[0], p=t?.station;
-    const todo=tasks(), pool=reviewPool(), n=todo.filter(([,v,max])=>v>=max).length;
-    paint(A.Quest.banner()+profile()+`<div class="t-grid"><section class="t-scenery">${landscape()}
-      <div class="t-copy"><div class="t-over">${I.spark} ${!next&&t?'全线通关':p?'第 '+fmt(p.num+1)+' 站　/　'+fmt(parts.length):'自由学习'}</div>
-      <h1>${e(p?.title||'日语小旅行')}</h1>
-      <p>${p?'第 '+(t.i+1)+' 关 · '+t.items.length+' 个单词 · 约 2 分钟':'添加带中文释义的词，开启旅程'}</p>
-      ${btn((!t?'管理词库':!next?'再走一遍':done?'继续闯关':'开始闯关')+I.next,t?'go':'manage','','t-cta')}</div>
-      </section><section class="t-panel t-daily"><h2>今日任务 <small>${n} / 3 完成</small></h2>
-      ${todo.map(([label,v,max,act,icon])=>btn(`<i>${v>=max?I.check:I[icon]}</i><span>${label}<small>${Math.min(v,max)} / ${max}　·　+10 XP</small></span>${I.next}`,act,'','t-task '+(v>=max?'done':''))).join('')}
-      </section></div>
-      ${A.Town.shortcut()}
-      ${A.Library.banner()}
+  function home(){
+    const todo=tasks(),n=todo.filter(([,v,max])=>v>=max).length;
+    const day=A.todayStats();
+    paint('<div class="is-summary"><b>Lv.'+level()+'　'+names[Math.min(5,Math.floor((level()-1)/3))]+'</b><span>今日答对 '+day.ok+' 题 · 连续 '+streak()+' 天</span></div>'+
+      '<div class="is-main">'+A.Quest.banner()+'<section class="t-panel t-daily"><h2>今日任务 <small>'+n+' / 3 完成</small></h2>'+
+      todo.map(([label,v,max,act,icon])=>btn('<i>'+(v>=max?I.check:I[icon])+'</i><span>'+label+'<small>'+Math.min(v,max)+' / '+max+'　·　+10 XP</small></span>'+I.next,act,'','t-task '+(v>=max?'done':''))).join('')+'</section></div>'+A.Island.teaser(),'is-home');
+  }
+  function study(){
+    const {done,all}=route(),pool=reviewPool();
+    const item=(act,icon,label,note)=>btn(I[icon]+'<span><b>'+label+'</b><small>'+note+'</small></span>'+I.next,act,'','t-panel t-quick');
+    paint('<h2>学习中心</h2>'+A.Library.banner()+'<div class="t-pair">'+
+      item('rail','target','图词闯关','已通过 '+done+' / '+all.length+' 关')+
+      item(pool.length?'review':'home','refresh','错词与到期复习',pool.length?pool.length+' 个图词待复习':'暂无待复习图词 · 去练习')+
+      item('home','cards','自由练习','选词包、看图、配对')+
+      item('grammar','pencil','语法练习','句型拆解与测验')+
+      item('reading','book','阅读挑战','短文和对话 · 逐句理解')+
+      item('scene','image','场景探索','看图找词')+
+      item('manage','grid','词库管理','词包、自定义图片与导入')+'</div>');
+  }
+  function rail(){
+    const {parts,all,next,done}=route(),t=next||all[0],p=t?.station;
+    paint(top('图词闯关','study')+`<section class="t-scenery">${landscape()}
+      <div class="t-copy"><h1>${e(p?.title||'日语小旅行')}</h1><p>${p?'第 '+(t.i+1)+' 关 · '+t.items.length+' 个单词':'添加带中文释义的词，开启旅程'}</p>
+      ${btn((!t?'管理词库':!next?'再走一遍':done?'继续闯关':'开始闯关')+I.next,t?'go':'manage','','t-cta')}</div></section>
       <section class="t-panel t-map"><h2>旅行路线 <small>${done} / ${all.length} 关已通过</small></h2>
       <div class="t-stations">${parts.map(q=>{
-        const open=!next||q.num<=p.num, current=q===p&&next, complete=q.done===q.sets.length;
-        return btn(`<span class="t-disc">${pic({img:q.d.icon||q.d.words[0]?.img})}<i>${complete?I.check:fmt(q.num+1)}</i></span>
-          <b>${e(q.title)}</b><small>${current?'当前站 · ':''}${open?q.done+' / '+q.sets.length+' 关':'待解锁'}</small>`,'station',q.num,'t-station '+(current?'current':complete?'complete':open?'':'later'));
-      }).join('')}</div></section>
-      <div class="t-pair">${btn(I.refresh+'<span><b>错词与到期复习</b><small>'+(pool.length?pool.length+' 个词待巩固':'暂无到期词，去自由练习')+'</small></span>'+I.next,pool.length?'review':'home','','t-panel t-quick')}
-      ${btn(I.book+'<span><b>阅读挑战</b><small>短文和对话 · 逐句检验理解</small></span>'+I.next,'reading','','t-panel t-quick')}</div>`);
+        const open=!next||q.num<=p.num,current=q===p&&next,complete=q.done===q.sets.length;
+        return btn('<span class="t-disc">'+pic({img:q.d.icon||q.d.words[0]?.img})+'<i>'+(complete?I.check:fmt(q.num+1))+'</i></span><b>'+e(q.title)+'</b><small>'+(current?'当前站 · ':'')+(open?q.done+' / '+q.sets.length+' 关':'待解锁')+'</small>','station',q.num,'t-station '+(current?'current':complete?'complete':open?'':'later'));
+      }).join('')}</div></section>`);
   }
   function station(index){
     const {parts,next}=route(), p=parts[index];
     if(!p)return home();
     const locked=next&&p.num>next.station.num;
-    paint(top('第 '+fmt(p.num+1)+' 站')+`<section class="t-panel"><div class="t-title">${pic({img:p.d.icon})}<div><h1>${e(p.title)}</h1><small>${e(p.d.kana)} · ${p.done} / ${p.sets.length} 关</small></div></div>
+    paint(top('第 '+fmt(p.num+1)+' 站','rail')+`<section class="t-panel"><div class="t-title">${pic({img:p.d.icon})}<div><h1>${e(p.title)}</h1><small>${e(p.d.kana)} · ${p.done} / ${p.sets.length} 关</small></div></div>
       <p>${locked?'通过前面的关卡后解锁本站。也可以从「练习」自由选词包。':'每关答对至少 75% 即可过关。通过后可随时复测。'}</p>
       ${p.sets.map(t=>{
         const b=state().best[t.id], open=t.pass||next?.id===t.id;
@@ -287,7 +295,7 @@
     const lines=Object.values(s.lines), all=badges(), fixed=A.WORDS.filter(w=>s.fixes[w.key]&&s.last[w.key]);
     const stages=[0,0,0,0]; A.WORDS.forEach(w=>stages[A.level(w)>=5?3:A.isMastered(w)?2:A.prog(w)?1:0]++);
     const history=route().all.filter(t=>s.best[t.id]).sort((a,b)=>s.best[b.id].date.localeCompare(s.best[a.id].date));
-    paint(profile()+`<div class="t-pair"><section class="t-panel"><h2>近 7 天答对题数 <small>含复习题</small></h2>
+    paint(profile()+A.Island.report()+`<div class="t-pair"><section class="t-panel"><h2>近 7 天答对题数 <small>含复习题</small></h2>
       <div class="t-chart">${ds.map((k,i)=>{const day=A.S.stats.days[k];return `<div class="${i===6?'today':''}"><b>${day?.ok||0}</b><i style="height:${Math.max(3,84*(day?.ok||0)/high)}px"></i><small>${i===6?'今天':k.slice(5).replace('-','/')}</small></div>`;}).join('')}</div>
       <p>启程时掌握 ${s.base} 词，目前 ${mastered()} 词（${change>0?'+':''}${change}）。</p>${retention()}</section>
       <section class="t-panel"><h2>我的进步 <small>累计 ${xp()} XP</small></h2>
@@ -310,7 +318,7 @@
   }
 
   function backupPanel(){
-    return `<section class="t-backup"><b>学习存档</b><p>备份小镇、答题、已读、关卡与成就。自定义词库和图片请在「词库」单独管理。</p>
+    return `<section class="t-backup"><b>学习存档</b><p>备份探险、游乐场、小镇、答题、已读、关卡与成就。自定义词库和图片请在「词库」单独管理。</p>
       ${btn(I.download+'导出进度','export','','btn sm')} ${btn(I.upload+'导入进度','import','','btn sm')}</section>`;
   }
   function backup(){
@@ -330,7 +338,7 @@
     const {progress,read,stats,trip:t}=obj;
     if(obj.format!=='ekotoba-trip-1'||!valid(progress,p=>map(p)&&['n','ok','bad','lvl','last','due'].every(k=>num(p[k]))&&p.lvl<=5)||
       !valid(read,num)||!map(stats)||!num(stats.total)||!num(stats.correct)||!valid(stats.days,(d,k)=>date(k)&&num(d.n)&&num(d.ok))||
-      !map(t)||!A.Quest.valid(t.quest)||!A.Town.valid(t.town)||!valid(t.memory,m=>date(m.day)&&bool(m.last)&&bool(m.checked)&&bool(m.kept))||!num(t.xp)||!num(t.base)||!valid(t.last,bool)||!valid(t.lines,bool)||!valid(t.fixes,date)||!valid(t.badges,date)||
+      !map(t)||!A.Island.valid(t.arcade)||!A.Quest.valid(t.quest)||!A.Town.valid(t.town)||!valid(t.memory,m=>date(m.day)&&bool(m.last)&&bool(m.checked)&&bool(m.kept))||!num(t.xp)||!num(t.base)||!valid(t.last,bool)||!valid(t.lines,bool)||!valid(t.fixes,date)||!valid(t.badges,date)||
       !valid(t.days,(d,k)=>date(k)&&strList(d.keys)&&num(d.rounds)&&num(d.stories)&&bool(d.active)&&num(d.xp)&&num(d.end))||
       !valid(t.best,b=>num(b.last)&&num(b.high)&&num(b.tries)&&bool(b.pass)&&strList(b.missed)&&date(b.date))) throw Error();
     if(!window.confirm('用备份中的 '+stats.total+' 次答题、'+t.xp+' XP 覆盖当前学习进度？词库和设置会保留。'))return;
@@ -353,7 +361,7 @@
       const b=event.target.closest('[data-trip]');
       if(!b||b.disabled)return;
       const act=b.dataset.trip, v=b.dataset.v, r=run;
-      if(['home','trip','growth','reading','manage'].includes(act))return A.go(act);
+      if(['home','trip','growth','reading','manage','study','rail','scene','grammar','arcade','quest'].includes(act))return A.go(act);
       if(act==='export')return A.downloadText('ekotoba-'+todayKey()+'.json',backup());
       if(act==='import')return chooseFile();
       if(act==='station'){run=null;return station(+v);}
@@ -391,7 +399,7 @@
     });
     window.addEventListener('pagehide',A.saveNow);
   }
-  A.Trip={reward:earned,home,growth,init,settle,remember,answer,read,mark,readCount,readButton,receipt,xp,backupPanel,stop(){run=null;}};
+  A.Trip={activity(){daily().active=true;},reward:earned,study,rail,home,growth,init,settle,remember,answer,read,mark,readCount,readButton,receipt,xp,backupPanel,stop(){run=null;}};
 
   // 原创车窗风景，所有图形随离线版内联。
   function landscape(){

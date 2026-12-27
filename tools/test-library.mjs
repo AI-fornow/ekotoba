@@ -150,14 +150,14 @@ try {
   const screen=async(width,height=844)=>send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<=600});
   await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-color-scheme',value:'light'}]});
   await send('Page.navigate',{url:pathToFileURL(path.join(ROOT,'dist','ekotoba-standalone.html')).href});
-  await waitFor("!!document.querySelector('.t-station')",'旅程');
+  await waitFor("!!document.querySelector('.is-home')",'旅程');
   const test=async fn=>console.log(await evaluate('('+fn.toString()+')()'));
   await test(()=>{
     APP.S.settings.autoSpeak=false;
     const $=s=>document.querySelector(s);
     const need=window.need=(v,n)=>{if(!v)throw Error(n)};
     window.hit=(a,i)=>{let s='[data-lib="'+a+'"]'+(i===undefined?'':'[data-value="'+i+'"]');let b=$(s);need(b&&!b.disabled,'missing '+s);b.click()};
-    hit('jump','vocab');
+    APP.go('study');hit('jump','vocab');
     let q=$('#lib-search');q.value='えいが';q.dispatchEvent(new Event('input',{bubbles:true}));
     need($('.lib-card').textContent.includes('电影'),'search');
     q.value='';q.dispatchEvent(new Event('input',{bubbles:true}));
